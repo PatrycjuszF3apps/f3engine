@@ -1,5 +1,7 @@
 # f3engine — 2D Virtual Viewport Application & Game Engine
 
+**Live Demo (GitHub Pages)**: [https://patrycjuszf3apps.github.io/f3engine/](https://patrycjuszf3apps.github.io/f3engine/)
+
 **f3engine** is a zero-dependency, modular 2D HTML5 engine built with TypeScript and Vite. It emulates a retro virtual pixel grid (`VirtualViewport`) with strict indexed color palettes (`ColorPalette`), multi-font 1-bit pixel-mask typography (`VirtualFont` & `VirtualFontCompiler`), a hierarchical application scene & control graph (`Node`, `CanvasNode`, `ContainerNode`, `ControlNode`, `AppRootNode`), normalized multi-modal input routing (`InputRouter`), versioned out-of-the-box UI control collections (`UIKit.ClassicV1`), hot-swappable physical renderer backends (`Canvas 2D` and `WebGL`), and a decoupled HTML debug bar (`degub_bar`).
 
 ---

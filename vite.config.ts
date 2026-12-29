@@ -1,6 +1,15 @@
+import { env } from 'node:process';
 import { defineConfig } from 'vite';
 
+function resolveBasePath(rawBase?: string): string {
+  if (!rawBase) return './';
+  const trimmed = rawBase.trim();
+  if (!trimmed) return './';
+  return trimmed.endsWith('/') ? trimmed : `${trimmed}/`;
+}
+
 export default defineConfig({
+  base: resolveBasePath(env.VITE_BASE_PATH),
   root: 'demos/html5_launcher',
   build: {
     outDir: '../../dist',
