@@ -38,7 +38,7 @@ The repository is structured into four strictly separated layers bundled into de
 
 ## 2. Tech Stack & Commands
 
-- **Environment**: Cross-platform (Linux, macOS, Windows), Node.js `v20+`, Vite `6+`, TypeScript `5.7+` (strict mode), pure HTML5 Canvas / WebGL + CSS3 (zero external runtime UI frameworks).
+- **Environment**: Cross-platform (Linux, macOS, Windows), Node.js `v26+` (pinned in `.nvmrc`), Vite `6+`, TypeScript `5.7+` (strict mode), pure HTML5 Canvas / WebGL + CSS3 (zero external runtime UI frameworks).
 - **Commands**:
   - `npm run dev` – Starts the Vite development server (`http://localhost:5173/`).
   - `npm run build` – Runs full TypeScript typechecking (`tsc`) and builds production bundles into `dist/`.
