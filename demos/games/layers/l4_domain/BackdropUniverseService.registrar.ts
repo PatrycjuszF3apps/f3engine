@@ -1,10 +1,10 @@
 import {
-  IDomainDepthPolicyService,
-  IL4ToL3BoundaryPort,
-  L4DomainServiceRegistrar,
-  L4FramePhase,
+  type IDomainDepthPolicyService,
+  type IL4ToL3BoundaryPort,
   L4_TOKENS,
-  PipelineSlotBinding,
+  L4DomainServiceRegistrar,
+  type L4FramePhase,
+  type PipelineSlotBinding,
 } from '../../../../engine';
 import { BackdropUniverseService } from './BackdropUniverseService';
 

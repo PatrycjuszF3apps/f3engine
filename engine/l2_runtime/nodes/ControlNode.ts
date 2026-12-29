@@ -1,4 +1,4 @@
-import {
+import type {
   ActionControlEvent,
   PointerControlEvent,
 } from '../input/ControlEvents';
@@ -9,9 +9,7 @@ import { ContainerNode } from './ContainerNode';
  * Supports pointer hit-testing, hover/focus states, cursor styles, and modal input barriers.
  */
 export class ControlNode<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TProps extends object = Record<string, any>,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TState extends object = Record<string, any>,
 > extends ContainerNode<TProps, TState> {
   /** Whether this control can be hit by pointer events (hover / click). */

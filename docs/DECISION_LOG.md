@@ -154,3 +154,32 @@ Hardcoding child traversal order (`0..n-1` for rendering and `n-1..0` for hit-te
 4. **Reference Applications Demonstrating Multi-Layer Service Injection**:
    - `demos/games/snake/` — Separates L1 persistence/palettes (`SnakeSettingsRepositoryRegistrar`), L2 nodes (`SnakeAppRootNode`, `SnakeBoardNode`), L3 localization (`SnakeI18nServiceRegistrar`), and L4 grid simulation (`SnakeSimulationServiceRegistrar`).
    - `demos/games/layers/` — Demonstrates 5 independent animated `AnimatedBackdropNode` children grouped inside `LayeredStageContainerNode extends ContainerNode` whose real-time Z-index rendering and hit-testing order is driven by custom application registrars across `L4` (`BackdropUniverseServiceRegistrar`), `L3` (`StageLayerInteractionServiceRegistrar`), and `L2` (`RealtimeZIndexChildOrderServiceRegistrar`).
+
+---
+
+## ADR-008: Three-Tier Static Analysis & Architectural Boundary Enforcement (`Biome` + Minimal `ESLint` + `dependency-cruiser`)
+
+- **Status**: Accepted
+- **Introduced in**: `v1.2.0`
+- **Layer Scope**: Repository-wide (`biome.json`, `eslint.config.mjs`, `.dependency-cruiser.cjs`, `.github/workflows/ci.yml`, `package.json`)
+
+### 1. Problem & Context
+Strict TypeScript compilation (`strict: true`, `noUnusedLocals`, `noUnusedParameters`) verifies type soundness, but cannot enforce code formatting consistency, 4-bundle isolation (`engine/` vs. `degub_bar/` vs. `demos/games/*` vs. `demos/html5_launcher/`), 4-layer DDD directional boundaries (`L1_INFRASTRUCTURE` → `L2_RUNTIME` → `L3_INTERACTION` → `L4_DOMAIN`), inter-demo isolation, or circular/orphan module graph hygiene. At the same time, contributors and coding agents need immediate inline IDE diagnostics directly on illegal imports during editing (avoiding costly late refactoring), fast local pre-commit checks, and reproducible read-only CI verification — without violating `ADR-001` (zero external **runtime** dependencies).
+
+### 2. Evaluated Alternatives
+- **Option A: Monolithic ESLint + Prettier Stack** – Rejected due to slower execution, stylistic plugin sprawl, and overlapping formatting vs. lint configurations.
+- **Option B: Biome Only (with `noRestrictedImports` and GritQL Plugins)** – Rejected as the sole architectural boundary enforcer because string/glob matching on raw import specifiers does not perform full TypeScript module resolution (making barrel re-exports harder to guard reliably) and cannot detect multi-hop circular dependencies (`A → B → C → A`) or orphan modules.
+- **Option C: Pure Biome + `dependency-cruiser` Only** – Provides accurate graph-level boundary enforcement, but lacks native real-time inline IDE highlighting on offending import lines during editing, deferring violation discovery to terminal or CI runs.
+- **Option D: Biome + Minimal ESLint (`eslint-plugin-boundaries`) + Graph-Only `dependency-cruiser` (Selected)** – Combines instant IDE feedback with whole-graph verification by assigning each tool one strictly non-overlapping responsibility and avoiding duplicated boundary definitions.
+
+### 3. Decision
+1. **Formatting & Fast Single-File Linting (`Biome` — `biome.json`)**:
+   - Serves as the sole formatter and general TS/JS/JSON/CSS linter with Git ignore integration (`vcs.useIgnoreFile: true`), giving instant IDE feedback and sub-second local runs (`npm run lint`, `npm run lint:fix`).
+2. **Architectural Bundle & DDD Layer Boundaries (`Minimal ESLint` — `eslint.config.mjs`)**:
+   - Configured strictly as a boundary guard using `eslint-plugin-boundaries` (`boundaries/dependencies`) and `eslint-import-resolver-typescript`, with **zero formatting or stylistic rules** (zero conflict with Biome).
+   - Acts as the **single source of truth** for bundle isolation (`engine/`, `degub_bar/`, `demos/games/<app-id>/`, `demos/html5_launcher/`), per-application isolation via captured app IDs, and 4-layer DDD dependency rules — surfacing illegal imports immediately inside IDEs and during single-file checks (`npm run lint:boundaries`).
+3. **Whole-Graph Structural Integrity (`dependency-cruiser` — `.dependency-cruiser.cjs`)**:
+   - Intentionally **does not duplicate** `L1–L4` boundary rules defined in ESLint; focuses strictly on whole-graph invariants that single-file linters cannot verify: multi-hop circular dependencies (`no-circular`) and dead/unreferenced modules (`no-orphans`) via `npm run lint:graph`.
+4. **Unified Local & Public CI Gate (`.github/workflows/ci.yml`)**:
+   - Expose `npm run check` (`lint` + `lint:boundaries` + `lint:graph` + `build`) for fast local verification prior to committing and run the exact same check in a read-only (`permissions: contents: read`) GitHub Actions workflow on pushes and pull requests.
+   - All analysis tools live strictly in `devDependencies`, preserving zero external runtime dependencies (`dist/` output remains untouched).

@@ -1,14 +1,14 @@
 import {
-  GamepadAction,
-  GamepadDirection,
+  type GamepadAction,
+  type GamepadDirection,
   GamepadManager,
 } from '../../l1_infrastructure/GamepadManager';
-import { VirtualViewport } from '../../l1_infrastructure/VirtualViewport';
+import type { VirtualViewport } from '../../l1_infrastructure/VirtualViewport';
 import {
-  ControlAction,
-  ControlDirection,
-  ControlEvent,
-  ControlInputSource,
+  type ControlAction,
+  type ControlDirection,
+  type ControlEvent,
+  type ControlInputSource,
   createActionControlEvent,
   createDirectionControlEvent,
   createGamepadStatusControlEvent,
@@ -283,7 +283,7 @@ export class InputRouter {
 
   private isExternalFormElement(target: EventTarget | null): boolean {
     const el = target as HTMLElement | null;
-    if (!el || !el.tagName) return false;
+    if (!el?.tagName) return false;
     const tag = el.tagName.toUpperCase();
     return (
       tag === 'INPUT' ||

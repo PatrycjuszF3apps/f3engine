@@ -1,11 +1,14 @@
-import { I18nManager, createServiceToken } from '../../../../engine';
+import { createServiceToken, I18nManager } from '../../../../engine';
 import en from '../locales/en.json';
 import pl from '../locales/pl.json';
 
 export type SupportedLocale = 'pl' | 'en';
 export type StringId = keyof typeof pl;
 
-export const LOCALE_ASSETS: Record<SupportedLocale, Record<StringId, string>> = {
+export const LOCALE_ASSETS: Record<
+  SupportedLocale,
+  Record<StringId, string>
+> = {
   pl,
   en,
 };

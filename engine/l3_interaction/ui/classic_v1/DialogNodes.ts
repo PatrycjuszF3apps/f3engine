@@ -1,13 +1,16 @@
-import {
+import type {
+  IVirtualSurface,
+  VirtualRect,
+} from '../../../l1_infrastructure/VirtualSurface';
+import type {
   ControlDirection,
   ControlEvent,
 } from '../../../l2_runtime/input/ControlEvents';
 import { ControlNode } from '../../../l2_runtime/nodes/ControlNode';
-import { IVirtualSurface, VirtualRect } from '../../../l1_infrastructure/VirtualSurface';
-import { DynamicText, resolveText } from './BasicControls';
+import { type DynamicText, resolveText } from './BasicControls';
 import {
-  MenuChoiceOptionDescriptor,
-  MenuItemDescriptor,
+  type MenuChoiceOptionDescriptor,
+  type MenuItemDescriptor,
   MenuListControl,
 } from './MenuControls';
 
@@ -82,10 +85,7 @@ export class ModalDialogNode<
     return this.menuList;
   }
 
-  public setItems(
-    items: MenuItemDescriptor[],
-    preserveSelection = true
-  ): this {
+  public setItems(items: MenuItemDescriptor[], preserveSelection = true): this {
     this.props = { ...this.props, items };
     this.menuList.setItems(items, preserveSelection);
     return this;
@@ -124,10 +124,7 @@ export class ModalDialogNode<
    * Automatically suspends this dialog's own `menuList` while preserving its `selectedIndex`,
    * and restores this dialog when the child dialog closes.
    */
-  public openSubDialog(
-    subDialog: ModalDialogNode,
-    initialIndex = 0
-  ): this {
+  public openSubDialog(subDialog: ModalDialogNode, initialIndex = 0): this {
     if (this.activeSubDialog && this.activeSubDialog !== subDialog) {
       this.activeSubDialog.disable();
     }
@@ -185,7 +182,7 @@ export class ModalDialogNode<
   }
 
   protected override onControlEvent(event: ControlEvent): boolean {
-    if (this.activeSubDialog && this.activeSubDialog.visible) {
+    if (this.activeSubDialog?.visible) {
       return false;
     }
 
@@ -206,7 +203,7 @@ export class ModalDialogNode<
   protected override onLayout(bounds: VirtualRect): void {
     if (bounds.width <= 0 || bounds.height <= 0) return;
 
-    if (this.activeSubDialog && this.activeSubDialog.visible) {
+    if (this.activeSubDialog?.visible) {
       this.activeSubDialog.setBounds(bounds);
       return;
     }
@@ -236,7 +233,7 @@ export class ModalDialogNode<
     _surface: IVirtualSurface,
     bounds: VirtualRect
   ): void {
-    if (this.activeSubDialog && this.activeSubDialog.visible) {
+    if (this.activeSubDialog?.visible) {
       return;
     }
 
@@ -320,8 +317,7 @@ export class ModalDialogNode<
     const surface = ui.getSurface();
     const theme = ui.getTheme();
     const rawScale = ui.getViewport().getUIScale();
-    const bigMode =
-      rawScale >= 1.6 && area.width >= 380 && area.height >= 360;
+    const bigMode = rawScale >= 1.6 && area.width >= 380 && area.height >= 360;
 
     const headingFont = ui.getHeadingFont();
     const candidateTitleScale = bigMode ? 2 : 1;
@@ -551,9 +547,7 @@ export class ReadyPromptDialogNode extends ControlNode<
         this.props.onCancel?.();
         return true;
       }
-      const mappedDir = this.getInput()
-        ? undefined
-        : undefined;
+      const mappedDir = this.getInput() ? undefined : undefined;
       void mappedDir;
       // Let directional keys or Escape be handled by their normalized events if mapped,
       // or confirm directly for any other key (e.g. letter/number keys).

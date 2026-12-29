@@ -1,6 +1,6 @@
 export {
   DebugToolbar,
-  type DebugToolbarLabels,
-  type DebugToolbarDemoOption,
   type DebugToolbarConfig,
+  type DebugToolbarDemoOption,
+  type DebugToolbarLabels,
 } from './DebugToolbar';

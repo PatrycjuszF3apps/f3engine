@@ -1,7 +1,7 @@
 import {
-  IVirtualSurface,
+  type IVirtualSurface,
   VirtualFramebuffer,
-  VirtualRect,
+  type VirtualRect,
 } from '../../l1_infrastructure/VirtualSurface';
 import { Node } from './Node';
 
@@ -13,9 +13,7 @@ import { Node } from './Node';
  * into an internal `VirtualFramebuffer` and blits onto the parent surface.
  */
 export class CanvasNode<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TProps extends object = Record<string, any>,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TState extends object = Record<string, any>,
 > extends Node<TProps, TState> {
   public isPositionRelativeToParent = false;
@@ -157,10 +155,7 @@ export class CanvasNode<
    * Override in subclasses to draw node visuals onto the virtual pixel grid.
    * Nodes that act purely as logic or layout containers do not need to override this method.
    */
-  protected onRender(
-    _surface: IVirtualSurface,
-    _bounds: VirtualRect
-  ): void {}
+  protected onRender(_surface: IVirtualSurface, _bounds: VirtualRect): void {}
 
   protected override onDestroy(): void {
     this._ownBuffer = null;

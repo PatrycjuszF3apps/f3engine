@@ -1,5 +1,5 @@
-import { LayerServiceRegistrar } from './ServiceRegistrar';
-import {
+import type { LayerServiceRegistrar } from './ServiceRegistrar';
+import type {
   AnyLayerServiceToken,
   EngineLayer,
   FramePhaseContext,
@@ -25,10 +25,8 @@ export class LayerServiceRegistry<TLayer extends EngineLayer>
 
   private readonly registrars = new Map<
     string,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     LayerServiceRegistrar<TLayer, any, any>
   >();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private readonly instances = new Map<string, any>();
   private readonly resolvingIds = new Set<string>();
   private readonly features = new Map<string, unknown>();
@@ -63,19 +61,14 @@ export class LayerServiceRegistry<TLayer extends EngineLayer>
   }
 
   public hasProvider(token: AnyLayerServiceToken<TLayer>): boolean {
-    return (
-      this.registrars.has(token.id) || this.instances.has(token.id)
-    );
+    return this.registrars.has(token.id) || this.instances.has(token.id);
   }
 
   /**
    * Evaluates a Shadow Service Registrar (`*.registrar.ts`) against this layer's context
    * and registers its provider and pipeline phase slots if `shouldRegister(this)` returns true.
    */
-  public register(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    registrar: LayerServiceRegistrar<TLayer, any, any>
-  ): boolean {
+  public register(registrar: LayerServiceRegistrar<TLayer, any, any>): boolean {
     if (registrar.layer !== this.layer) {
       throw new Error(
         `[LayerServiceRegistry:${this.layer}] Layer violation: Cannot register service "${registrar.provides.id}" belonging to "${registrar.layer}".`
@@ -139,8 +132,8 @@ export class LayerServiceRegistry<TLayer extends EngineLayer>
 
     this.resolvingIds.add(token.id);
     try {
-      const resolvedDeps = registrar.inject.map((depToken: AnyLayerServiceToken<TLayer>) =>
-        this.resolve(depToken)
+      const resolvedDeps = registrar.inject.map(
+        (depToken: AnyLayerServiceToken<TLayer>) => this.resolve(depToken)
       );
       const instance = registrar.createInstance(...resolvedDeps) as TContract;
       this.instances.set(token.id, instance);

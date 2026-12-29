@@ -2,10 +2,7 @@
  * Canonical 4-level DDD abstraction layers defining the lifecycle of f3engine and its applications.
  */
 export type EngineLayer =
-  | 'L1_INFRASTRUCTURE'
-  | 'L2_RUNTIME'
-  | 'L3_INTERACTION'
-  | 'L4_DOMAIN';
+  'L1_INFRASTRUCTURE' | 'L2_RUNTIME' | 'L3_INTERACTION' | 'L4_DOMAIN';
 
 export type L1FramePhase =
   | 'L1_BOOT'
@@ -30,10 +27,7 @@ export type L3FramePhase =
   | 'L3_DISPOSE';
 
 export type L4FramePhase =
-  | 'L4_BOOT'
-  | 'L4_DOMAIN_UPDATE'
-  | 'L4_DEPTH_EVALUATION'
-  | 'L4_DISPOSE';
+  'L4_BOOT' | 'L4_DOMAIN_UPDATE' | 'L4_DEPTH_EVALUATION' | 'L4_DISPOSE';
 
 export interface LayerPhaseMap {
   L1_INFRASTRUCTURE: L1FramePhase;
@@ -68,8 +62,10 @@ export function createServiceToken<TContract, TLayer extends EngineLayer>(
   };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type AnyLayerServiceToken<TLayer extends EngineLayer> = ServiceToken<any, TLayer>;
+export type AnyLayerServiceToken<TLayer extends EngineLayer> = ServiceToken<
+  any,
+  TLayer
+>;
 
 export type ResolvedDependencies<
   TLayer extends EngineLayer,

@@ -1,19 +1,23 @@
+import type {
+  IVirtualSurface,
+  VirtualRect,
+} from '../../../l1_infrastructure/VirtualSurface';
 import { CanvasNode } from '../../../l2_runtime/nodes/CanvasNode';
 import { ContainerNode } from '../../../l2_runtime/nodes/ContainerNode';
-import { IVirtualSurface, VirtualRect } from '../../../l1_infrastructure/VirtualSurface';
 import {
   ControlDeckControl,
-  ControlDeckControlProps,
+  type ControlDeckControlProps,
   HeaderBarControl,
-  HeaderBarControlProps,
+  type HeaderBarControlProps,
 } from './HUDControls';
 
 export interface ModalBoundsProvider {
   getModalTargetBounds(availableBounds: VirtualRect): VirtualRect;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function hasModalBoundsProvider(node: CanvasNode<any, any>): node is CanvasNode<any, any> & ModalBoundsProvider {
+function hasModalBoundsProvider(
+  node: CanvasNode<any, any>
+): node is CanvasNode<any, any> & ModalBoundsProvider {
   return (
     typeof (node as unknown as ModalBoundsProvider).getModalTargetBounds ===
     'function'
@@ -22,7 +26,6 @@ function hasModalBoundsProvider(node: CanvasNode<any, any>): node is CanvasNode<
 
 export interface ResponsiveAppShellProps {
   header: HeaderBarControlProps;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   contentNode: CanvasNode<any, any>;
   controlDeck: ControlDeckControlProps;
 }
@@ -45,7 +48,6 @@ export class ResponsiveAppShellNode extends ContainerNode<
   ResponsiveAppShellState
 > {
   public readonly headerBar: HeaderBarControl;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public readonly contentNode: CanvasNode<any, any>;
   public readonly controlDeck: ControlDeckControl;
   public readonly modalLayer: ContainerNode;
@@ -55,10 +57,7 @@ export class ResponsiveAppShellNode extends ContainerNode<
 
     this.headerBar = new HeaderBarControl(`${id}-header`, props.header);
     this.contentNode = props.contentNode;
-    this.controlDeck = new ControlDeckControl(
-      `${id}-deck`,
-      props.controlDeck
-    );
+    this.controlDeck = new ControlDeckControl(`${id}-deck`, props.controlDeck);
     this.modalLayer = new ContainerNode(`${id}-modal-layer`);
 
     this.addControls(

@@ -1,10 +1,13 @@
-import { I18nManager, L3InteractionServiceRegistrar } from '../../../../engine';
 import {
-  ISnakeI18nService,
+  type I18nManager,
+  L3InteractionServiceRegistrar,
+} from '../../../../engine';
+import {
+  type ISnakeI18nService,
   SNAKE_L3_TOKENS,
   SnakeI18nService,
-  StringId,
-  SupportedLocale,
+  type StringId,
+  type SupportedLocale,
 } from './SnakeI18nService';
 
 /**

@@ -1,18 +1,18 @@
-import { ColorPalette, RGBAColor } from './Palette';
+import {
+  type AppManifest,
+  checkEngineVersion,
+  ENGINE_VERSION,
+  type EngineVersionCheckResult,
+} from '../version';
+import type { ColorPalette, RGBAColor } from './Palette';
 import {
   Canvas2DRendererBackend,
-  IRendererBackend,
-  RendererBackendType,
-  RendererRuntimeInfo,
+  type IRendererBackend,
+  type RendererBackendType,
+  type RendererRuntimeInfo,
   WebGLRendererBackend,
 } from './RendererBackend';
-import { IVirtualSurface, VirtualFramebuffer } from './VirtualSurface';
-import {
-  AppManifest,
-  ENGINE_VERSION,
-  EngineVersionCheckResult,
-  checkEngineVersion,
-} from '../version';
+import { type IVirtualSurface, VirtualFramebuffer } from './VirtualSurface';
 
 export type ViewportAspectRatio =
   | '16:9-horizontal'
@@ -76,9 +76,14 @@ export interface EngineDebugHooks {
     aspectRatio?: ViewportAspectRatio,
     customHeight?: number
   ): void;
-  setPhysicalScaling(windowScalePercent: number, lockAspectRatio?: boolean): void;
+  setPhysicalScaling(
+    windowScalePercent: number,
+    lockAspectRatio?: boolean
+  ): void;
   setUIScaleOverride(scale: number | null): void;
-  setRendererBackend(backendOrType: IRendererBackend | RendererBackendType): void;
+  setRendererBackend(
+    backendOrType: IRendererBackend | RendererBackendType
+  ): void;
   setCursorInspectorEnabled(enabled: boolean): void;
   resetToDefaults(): void;
   updatePhysicalSize(): void;
@@ -152,8 +157,12 @@ export class VirtualViewport {
   private canvasAriaLabel?: string;
 
   private readonly stateListeners = new Set<ViewportStateListener>();
-  private readonly pointerMoveListeners = new Set<(e: VirtualPointerEvent) => void>();
-  private readonly pointerClickListeners = new Set<(e: VirtualPointerEvent) => void>();
+  private readonly pointerMoveListeners = new Set<
+    (e: VirtualPointerEvent) => void
+  >();
+  private readonly pointerClickListeners = new Set<
+    (e: VirtualPointerEvent) => void
+  >();
   private readonly pointerLeaveListeners = new Set<() => void>();
   private renderCallback: (() => void) | null = null;
 
@@ -228,7 +237,8 @@ export class VirtualViewport {
     // Build internal viewport frame DOM inside hostContainer
     this.viewportFrameEl = document.createElement('div');
     this.viewportFrameEl.id = 'board-wrapper';
-    this.viewportFrameEl.className = 'board-wrapper virtual-viewport-frame video-filter-none';
+    this.viewportFrameEl.className =
+      'board-wrapper virtual-viewport-frame video-filter-none';
 
     this.fxLayerEl = document.createElement('div');
     this.fxLayerEl.className = 'video-fx-layer';
@@ -270,8 +280,10 @@ export class VirtualViewport {
       setPhysicalScaling: (windowScalePercent, lockAspectRatio) =>
         this.setPhysicalScaling(windowScalePercent, lockAspectRatio),
       setUIScaleOverride: (scale) => this.setUIScaleOverride(scale),
-      setRendererBackend: (backendOrType) => this.setRendererBackend(backendOrType),
-      setCursorInspectorEnabled: (enabled) => this.setCursorInspectorEnabled(enabled),
+      setRendererBackend: (backendOrType) =>
+        this.setRendererBackend(backendOrType),
+      setCursorInspectorEnabled: (enabled) =>
+        this.setCursorInspectorEnabled(enabled),
       resetToDefaults: () => this.resetToDefaults(),
       updatePhysicalSize: () => this.updatePhysicalSize(),
     };
@@ -327,7 +339,10 @@ export class VirtualViewport {
     if (this.cursorInspectorEnabled && this.cursorPosition) {
       const rawBuffer = this.framebuffer.getIndexBuffer();
       const backup = new Uint8Array(rawBuffer);
-      this.drawCursorInspectorOverlay(this.cursorPosition.vx, this.cursorPosition.vy);
+      this.drawCursorInspectorOverlay(
+        this.cursorPosition.vx,
+        this.cursorPosition.vy
+      );
       this.backend.present(this.framebuffer, this.palette);
       rawBuffer.set(backup);
     } else {
@@ -442,7 +457,10 @@ export class VirtualViewport {
     windowScalePercent: number,
     lockAspectRatio = this.lockAspectRatio
   ): void {
-    this.windowScalePercent = Math.max(20, Math.min(100, Math.round(windowScalePercent)));
+    this.windowScalePercent = Math.max(
+      20,
+      Math.min(100, Math.round(windowScalePercent))
+    );
     this.lockAspectRatio = lockAspectRatio;
     this.updatePhysicalSize();
     this.notifyState();
@@ -452,7 +470,9 @@ export class VirtualViewport {
    * Dynamically hot-swaps the renderer backend (e.g. Canvas 2D <-> WebGL)
    * transparently to game logic and UI decorators.
    */
-  public setRendererBackend(backendOrType: IRendererBackend | RendererBackendType): void {
+  public setRendererBackend(
+    backendOrType: IRendererBackend | RendererBackendType
+  ): void {
     const nextBackend: IRendererBackend =
       typeof backendOrType === 'string'
         ? backendOrType === 'webgl'
@@ -460,7 +480,10 @@ export class VirtualViewport {
           : new Canvas2DRendererBackend()
         : backendOrType;
 
-    if (nextBackend.type === this.backend.type && typeof backendOrType === 'string') {
+    if (
+      nextBackend.type === this.backend.type &&
+      typeof backendOrType === 'string'
+    ) {
       return;
     }
 
@@ -537,7 +560,9 @@ export class VirtualViewport {
     return () => this.pointerMoveListeners.delete(listener);
   }
 
-  public onPointerClick(listener: (e: VirtualPointerEvent) => void): () => void {
+  public onPointerClick(
+    listener: (e: VirtualPointerEvent) => void
+  ): () => void {
     this.pointerClickListeners.add(listener);
     return () => this.pointerClickListeners.delete(listener);
   }
@@ -559,8 +584,10 @@ export class VirtualViewport {
     const stageEl = this.hostContainer.parentElement ?? this.hostContainer;
     const stageRect = stageEl.getBoundingClientRect();
 
-    const availW = stageRect.width > 64 ? stageRect.width - 24 : window.innerWidth - 24;
-    const availH = stageRect.height > 64 ? stageRect.height - 24 : window.innerHeight - 80;
+    const availW =
+      stageRect.width > 64 ? stageRect.width - 24 : window.innerWidth - 24;
+    const availH =
+      stageRect.height > 64 ? stageRect.height - 24 : window.innerHeight - 80;
 
     const winW = Math.max(240, availW);
     const winH = Math.max(240, availH);
@@ -590,7 +617,10 @@ export class VirtualViewport {
     window.removeEventListener('resize', this.handleWindowResize);
     this.viewportFrameEl.removeEventListener('mousemove', this.handleMouseMove);
     this.viewportFrameEl.removeEventListener('click', this.handleMouseClick);
-    this.viewportFrameEl.removeEventListener('mouseleave', this.handleMouseLeave);
+    this.viewportFrameEl.removeEventListener(
+      'mouseleave',
+      this.handleMouseLeave
+    );
     this.renderCallback = null;
     this.stateListeners.clear();
     this.pointerMoveListeners.clear();

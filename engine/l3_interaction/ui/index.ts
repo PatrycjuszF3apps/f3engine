@@ -7,10 +7,9 @@ import * as ClassicV1Module from './classic_v1';
  * control collections (e.g., `UIKit.ArcadeV2`, `UIKit.WindowedRpgV1`) can coexist
  * alongside legacy collections without breaking existing applications.
  */
-// eslint-disable-next-line @typescript-eslint/no-namespace
 export namespace UIKit {
   export import ClassicV1 = ClassicV1Module;
 }
 
-export { ClassicV1Module as ClassicV1 };
 export * from './classic_v1';
+export { ClassicV1Module as ClassicV1 };

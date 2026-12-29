@@ -1,10 +1,10 @@
-import { ColorPalette, PaletteColorToken, PaletteIndex } from './Palette';
+import type { ColorPalette, PaletteColorToken, PaletteIndex } from './Palette';
 import {
-  PixelPlotter,
+  type PixelPlotter,
   VirtualFont,
-  VirtualFontRef,
-  VirtualFontSpec,
-  VirtualTextOptions,
+  type VirtualFontRef,
+  type VirtualFontSpec,
+  type VirtualTextOptions,
 } from './VirtualFont';
 
 export interface VirtualRect {
@@ -245,7 +245,10 @@ export class VirtualFramebuffer implements IVirtualSurface {
     const rh = Math.round(height);
     if (rw <= 0 || rh <= 0) return;
 
-    const r = Math.max(0, Math.min(Math.round(radius), Math.floor(Math.min(rw, rh) / 2)));
+    const r = Math.max(
+      0,
+      Math.min(Math.round(radius), Math.floor(Math.min(rw, rh) / 2))
+    );
     if (r <= 0) {
       this.fillRect(rx, ry, rw, rh, color);
       return;
@@ -256,10 +259,16 @@ export class VirtualFramebuffer implements IVirtualSurface {
       let inset = 0;
       if (dy < r) {
         const cy = r - dy - 0.5;
-        inset = Math.max(0, Math.ceil(r - Math.sqrt(Math.max(0, r * r - cy * cy))));
+        inset = Math.max(
+          0,
+          Math.ceil(r - Math.sqrt(Math.max(0, r * r - cy * cy)))
+        );
       } else if (dy >= rh - r) {
         const cy = dy - (rh - r) + 0.5;
-        inset = Math.max(0, Math.ceil(r - Math.sqrt(Math.max(0, r * r - cy * cy))));
+        inset = Math.max(
+          0,
+          Math.ceil(r - Math.sqrt(Math.max(0, r * r - cy * cy)))
+        );
       }
       const lineX = rx + inset;
       const lineW = rw - inset * 2;
@@ -287,7 +296,10 @@ export class VirtualFramebuffer implements IVirtualSurface {
     const rh = Math.round(height);
     if (rw <= 0 || rh <= 0) return;
 
-    const r = Math.max(0, Math.min(Math.round(radius), Math.floor(Math.min(rw, rh) / 2)));
+    const r = Math.max(
+      0,
+      Math.min(Math.round(radius), Math.floor(Math.min(rw, rh) / 2))
+    );
     if (r <= 1) {
       this.strokeRect(rx, ry, rw, rh, color, 1);
       return;

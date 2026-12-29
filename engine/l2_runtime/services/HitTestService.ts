@@ -4,7 +4,6 @@ import type { Node } from '../nodes/Node';
 import type { IChildOrderService } from './ChildOrderService';
 
 export interface HitTestResult {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly target: ControlNode<any, any> | null;
   readonly blockedByModal: boolean;
 }
@@ -14,7 +13,6 @@ export interface HitTestResult {
  */
 export interface IHitTestService {
   findTopHitControl(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     root: Node<any, any>,
     vx: number,
     vy: number
@@ -29,7 +27,6 @@ export class DefaultHitTestService implements IHitTestService {
   constructor(private readonly childOrderService: IChildOrderService) {}
 
   public findTopHitControl(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     node: Node<any, any>,
     vx: number,
     vy: number

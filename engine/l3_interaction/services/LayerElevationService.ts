@@ -12,7 +12,9 @@ export interface ILayerElevationService {
   getGroupPriority(groupKey: string): number;
   setPinnedNodeId(nodeId: string | null): void;
   getPinnedNodeId(): string | null;
-  resolveFrameElevations(frameId: number): readonly LayerElevationDirectiveDTO[];
+  resolveFrameElevations(
+    frameId: number
+  ): readonly LayerElevationDirectiveDTO[];
 }
 
 /**

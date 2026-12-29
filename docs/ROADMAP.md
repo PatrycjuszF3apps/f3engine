@@ -55,6 +55,19 @@ This document serves as an **open, non-chronological Idea Map** for **f3engine**
   3. **Clean Separation of Dev vs. Prod Targets**:
      - Support running full debug instrumentation (`DebugToolbar` + `EngineDebugHooks`) in development/demo-preview modes while producing a locked-down, minimal production bundle (`engine` + target application only).
 
+### [Idea] Public GitHub Pages Showcase Deployment Pipeline (OIDC + Subpath-Safe Static Build)
+- **Goal**: Publish the live HTML5 Demo Launcher (`Snake (Classic)` + `Layer Stack: Realtime Z-Index` + interactive `DebugToolbar`) automatically to GitHub Pages directly from the public repository with zero long-lived secrets or generated `gh-pages` commit history noise.
+- **Core Architectural Decisions & Requirements**:
+  1. **Subpath-Safe Vite Base Configuration (`vite.config.ts`)**:
+     - Configure `base: process.env.VITE_BASE_PATH ?? './'` so compiled `dist/index.html` script/stylesheet references resolve cleanly on GitHub Pages project subpaths (`/<repo-name>/`), custom root domains (`/`), and local `npm run preview` without `404` asset errors.
+  2. **Secretless OIDC GitHub Actions Workflow (`.github/workflows/deploy-pages.yml`)**:
+     - Trigger deployment exclusively on `push` to `main` (plus optional manual `workflow_dispatch`), keeping pull requests and `develop` strictly on the read-only verification workflow (`ci.yml`).
+     - Use official `actions/configure-pages`, `actions/upload-pages-artifact` (`path: dist`), and `actions/deploy-pages` with minimal OIDC permissions (`contents: read`, `pages: write`, `id-token: write`) and `concurrency` locking (`group: pages`, `cancel-in-progress: false`).
+  3. **Protected GitHub Environment & Showcase vs. Production Flags**:
+     - Restrict the `github-pages` GitHub Environment to the `main` branch (with optional manual reviewer approval) and manage optional deployment toggles (such as custom `CNAME` or future `VITE_DEBUG_BAR` showcase vs. production flags) via Repository Variables/Settings rather than hardcoded source constants.
+  4. **Origin-Shared `localStorage` Key Namespacing**:
+     - Ensure all `StorageStore` persistence keys use a unique application prefix (e.g., `f3engine:<app-id>:*`) so applications hosted under the same `<owner>.github.io` origin never collide in browser storage.
+
 ---
 
 ## 3. Gameplay Stage Composition, Containerization & `Node` Boundaries

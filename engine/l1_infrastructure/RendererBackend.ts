@@ -1,5 +1,5 @@
-import { ColorPalette } from './Palette';
-import { VirtualFramebuffer } from './VirtualSurface';
+import type { ColorPalette } from './Palette';
+import type { VirtualFramebuffer } from './VirtualSurface';
 
 export type RendererBackendType = 'canvas2d' | 'webgl';
 
@@ -86,7 +86,11 @@ export class Canvas2DRendererBackend implements IRendererBackend {
 
   public resizeVirtualGrid(virtualWidth: number, virtualHeight: number): void {
     if (!this.canvas || !this.ctx) return;
-    if (this.canvas.width === virtualWidth && this.canvas.height === virtualHeight && this.imageData) {
+    if (
+      this.canvas.width === virtualWidth &&
+      this.canvas.height === virtualHeight &&
+      this.imageData
+    ) {
       return;
     }
     this.canvas.width = virtualWidth;
@@ -207,7 +211,12 @@ export class WebGLRendererBackend implements IRendererBackend {
     if (!gl) {
       // Fallback to Canvas2D if WebGL is unavailable in the host environment
       this.fallback2d = new Canvas2DRendererBackend();
-      return this.fallback2d.mount(container, virtualWidth, virtualHeight, ariaLabel);
+      return this.fallback2d.mount(
+        container,
+        virtualWidth,
+        virtualHeight,
+        ariaLabel
+      );
     }
 
     container.appendChild(canvas);
@@ -411,14 +420,7 @@ export class WebGLRendererBackend implements IRendererBackend {
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
     gl.bufferData(
       gl.ARRAY_BUFFER,
-      new Float32Array([
-        -1, -1,
-         1, -1,
-        -1,  1,
-        -1,  1,
-         1, -1,
-         1,  1,
-      ]),
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
       gl.STATIC_DRAW
     );
 

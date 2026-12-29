@@ -1,5 +1,5 @@
 import { LayerServiceRegistry } from './LayerServiceRegistry';
-import {
+import type {
   L1InfrastructureServiceRegistrar,
   L2RuntimeServiceRegistrar,
   L3InteractionServiceRegistrar,
@@ -103,13 +103,9 @@ class InterLayerBoundaryBus
 }
 
 export interface LayeredRegistrarSet {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   l1_infrastructure?: ReadonlyArray<L1InfrastructureServiceRegistrar<any, any>>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   l2_runtime?: ReadonlyArray<L2RuntimeServiceRegistrar<any, any>>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   l3_interaction?: ReadonlyArray<L3InteractionServiceRegistrar<any, any>>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   l4_domain?: ReadonlyArray<L4DomainServiceRegistrar<any, any>>;
 }
 
@@ -158,10 +154,7 @@ export class EngineKernel {
       'L3_INTERACTION',
       config.features?.l3_interaction
     );
-    this.l4 = new LayerServiceRegistry(
-      'L4_DOMAIN',
-      config.features?.l4_domain
-    );
+    this.l4 = new LayerServiceRegistry('L4_DOMAIN', config.features?.l4_domain);
 
     // 1. Register Application Shadow Registrars first (highest precedence)
     if (config.appRegistrars) {

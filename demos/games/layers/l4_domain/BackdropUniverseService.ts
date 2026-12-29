@@ -1,4 +1,4 @@
-import {
+import type {
   DomainDepthFactDTO,
   IDomainDepthPolicyService,
   IL4ToL3BoundaryPort,
@@ -8,11 +8,7 @@ import {
 export type DepthSortStrategyMode = 'wave' | 'random' | 'groups';
 
 export type BackdropPatternKind =
-  | 'STARFIELD'
-  | 'PLASMA_WAVE'
-  | 'MATRIX_GRID'
-  | 'PRISM_BOUNCE'
-  | 'RADAR_SWEEP';
+  'STARFIELD' | 'PLASMA_WAVE' | 'MATRIX_GRID' | 'PRISM_BOUNCE' | 'RADAR_SWEEP';
 
 export interface AnimatedBackdropEntity {
   readonly id: string;

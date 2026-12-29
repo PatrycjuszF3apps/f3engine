@@ -1,5 +1,5 @@
-import { VirtualRect } from '../l1_infrastructure/VirtualSurface';
-import { VirtualUIDecorator } from './VirtualUIDecorator';
+import type { VirtualRect } from '../l1_infrastructure/VirtualSurface';
+import type { VirtualUIDecorator } from './VirtualUIDecorator';
 
 export interface MenuChoiceOption<V = string> {
   label: string;
@@ -47,7 +47,8 @@ export class MenuSystem {
   }
 
   public show(screen: MenuScreenConfig, initialIndex?: number): void {
-    const prevIndex = initialIndex !== undefined ? initialIndex : this.selectedIndex;
+    const prevIndex =
+      initialIndex !== undefined ? initialIndex : this.selectedIndex;
     this.currentScreen = screen;
     this.selectedIndex = Math.max(
       0,
@@ -81,7 +82,8 @@ export class MenuSystem {
       case 'ArrowUp':
       case 'KeyW': {
         event.preventDefault();
-        this.selectedIndex = (this.selectedIndex - 1 + items.length) % items.length;
+        this.selectedIndex =
+          (this.selectedIndex - 1 + items.length) % items.length;
         this.ui.getViewport().requestRender();
         return true;
       }
@@ -289,7 +291,9 @@ export class MenuSystem {
 
       if (item.type === 'action') {
         const textM = surface.measureText(item.label, itemScale);
-        const textY = Math.round(rowRect.y + (rowRect.height - textM.height) / 2);
+        const textY = Math.round(
+          rowRect.y + (rowRect.height - textM.height) / 2
+        );
         const cursorX = rowRect.x + 6;
 
         if (isSelected) {

@@ -1,28 +1,28 @@
 import {
-  AppRootConfig,
+  type AppRootConfig,
   AppRootNode,
-  I18nManager,
-  StorageStore,
+  type I18nManager,
+  type StorageStore,
   UIKit,
-  VideoFilterManager,
-  VideoFilterType,
+  type VideoFilterManager,
+  type VideoFilterType,
 } from '../../../../engine';
-import { SnakePersistedState } from '../l1_infrastructure/SnakeSettingsRepository';
+import type { SnakePersistedState } from '../l1_infrastructure/SnakeSettingsRepository';
 import { SnakeSettingsRepositoryRegistrar } from '../l1_infrastructure/SnakeSettingsRepository.registrar';
-import {
+import type {
   StringId,
   SupportedLocale,
 } from '../l3_interaction/SnakeI18nService';
 import { SnakeI18nServiceRegistrar } from '../l3_interaction/SnakeI18nService.registrar';
 import {
   DIFFICULTY_PRESETS,
-  Difficulty,
-  Direction,
-  GameStats,
+  type Difficulty,
+  type Direction,
+  type GameStats,
   SNAKE_L4_TOKENS,
 } from '../l4_domain/SnakeSimulationService';
 import { SnakeSimulationServiceRegistrar } from '../l4_domain/SnakeSimulationService.registrar';
-import { SnakeBoardNode, SnakeBoardProps } from './SnakeBoardNode';
+import { SnakeBoardNode, type SnakeBoardProps } from './SnakeBoardNode';
 
 export interface SnakeAppRootProps {
   store: StorageStore<SnakePersistedState>;

@@ -1,14 +1,20 @@
-import { ControlDirection, ControlEvent } from '../../../l2_runtime/input/ControlEvents';
+import type {
+  IVirtualSurface,
+  VirtualRect,
+} from '../../../l1_infrastructure/VirtualSurface';
+import type {
+  ControlDirection,
+  ControlEvent,
+} from '../../../l2_runtime/input/ControlEvents';
 import { ControlNode } from '../../../l2_runtime/nodes/ControlNode';
-import { IVirtualSurface, VirtualRect } from '../../../l1_infrastructure/VirtualSurface';
 import {
   BadgeControl,
   ButtonControl,
   DPadControl,
-  DynamicText,
-  ScoreCardDescriptor,
-  ScoreCardGroupControl,
+  type DynamicText,
   resolveText,
+  type ScoreCardDescriptor,
+  ScoreCardGroupControl,
 } from './BasicControls';
 
 export type HeaderBarLayoutMode = 'top-bar' | 'left-sidebar';

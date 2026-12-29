@@ -1,21 +1,15 @@
 import type { CompiledGlyph, VirtualFontSpec } from './VirtualFont';
 
 export type CharsetPresetId =
-  | 'ascii'
-  | 'en'
-  | 'pl'
-  | 'de'
-  | 'cs'
-  | 'fi'
-  | 'latin-ext'
-  | 'ui';
+  'ascii' | 'en' | 'pl' | 'de' | 'cs' | 'fi' | 'latin-ext' | 'ui';
 
 const ASCII_PRINTABLE = Array.from({ length: 95 }, (_, i) =>
   String.fromCharCode(0x20 + i)
 ).join('');
 
-const LATIN_EXTENDED_BLOCK = Array.from({ length: 0x017f - 0x00a0 + 1 }, (_, i) =>
-  String.fromCodePoint(0x00a0 + i)
+const LATIN_EXTENDED_BLOCK = Array.from(
+  { length: 0x017f - 0x00a0 + 1 },
+  (_, i) => String.fromCodePoint(0x00a0 + i)
 ).join('');
 
 /**
@@ -79,7 +73,10 @@ function setBitCharAt(row: string, index: number, bit: '0' | '1'): string {
   return row.slice(0, index) + bit + row.slice(index + 1);
 }
 
-function padOrResizeHeight(rows: readonly string[], targetHeight: number): string[] {
+function padOrResizeHeight(
+  rows: readonly string[],
+  targetHeight: number
+): string[] {
   const w = rows[0]?.length ?? 5;
   const result = [...rows];
   while (result.length < targetHeight) {
@@ -349,7 +346,11 @@ export function compileSfntBitmapFont(
   buffer: Uint8Array,
   options: FontCompileOptions
 ): VirtualFontSpec {
-  const view = new DataView(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+  const view = new DataView(
+    buffer.buffer,
+    buffer.byteOffset,
+    buffer.byteLength
+  );
   const numTables = view.getUint16(4, false);
   const tables: Record<string, { offset: number; length: number }> = {};
 
@@ -428,7 +429,10 @@ export function compileSfntBitmapFont(
             return (codePoint + idDelta) & 0xffff;
           }
           const glyphIdxOff =
-            idRangeOffsetOff + i * 2 + idRangeOffset + (codePoint - startCode) * 2;
+            idRangeOffsetOff +
+            i * 2 +
+            idRangeOffset +
+            (codePoint - startCode) * 2;
           const gid = view.getUint16(glyphIdxOff, false);
           return gid === 0 ? 0 : (gid + idDelta) & 0xffff;
         }
@@ -498,7 +502,10 @@ export function compileSfntBitmapFont(
 
       if (
         (indexFormat === 1 || indexFormat === 3) &&
-        (imageFormat === 7 || imageFormat === 6 || imageFormat === 2 || imageFormat === 1)
+        (imageFormat === 7 ||
+          imageFormat === 6 ||
+          imageFormat === 2 ||
+          imageFormat === 1)
       ) {
         const stride = indexFormat === 1 ? 4 : 2;
         const idxOff = subOff + 8 + (gid - firstGlyph) * stride;
@@ -510,7 +517,9 @@ export function compileSfntBitmapFont(
         const height = view.getUint8(gOff);
         const width = view.getUint8(gOff + 1);
         if (width === 0 || height === 0) {
-          return Array.from({ length: cellHeight }, () => '0'.repeat(cellWidth));
+          return Array.from({ length: cellHeight }, () =>
+            '0'.repeat(cellWidth)
+          );
         }
         const headerLen = imageFormat === 6 || imageFormat === 7 ? 8 : 5;
         const dataOff = gOff + headerLen;
@@ -712,7 +721,9 @@ export function compileBdfFont(
   const fallbackGlyph: CompiledGlyph = glyphs['?'] ?? {
     width: Math.max(3, cellWidth - 1),
     height: cellHeight,
-    rows: Array.from({ length: cellHeight }, () => '1'.repeat(Math.max(3, cellWidth - 1))),
+    rows: Array.from({ length: cellHeight }, () =>
+      '1'.repeat(Math.max(3, cellWidth - 1))
+    ),
   };
 
   return {

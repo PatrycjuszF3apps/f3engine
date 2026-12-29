@@ -1,13 +1,13 @@
 import {
   ColorPalette,
-  StorageStore,
-  VideoFilterPalette,
-  VideoFilterType,
-  ViewportAspectRatio,
   createServiceToken,
+  StorageStore,
+  type VideoFilterPalette,
+  type VideoFilterType,
+  type ViewportAspectRatio,
 } from '../../../../engine';
-import type { Difficulty } from '../l4_domain/SnakeSimulationService';
 import type { SupportedLocale } from '../l3_interaction/SnakeI18nService';
+import type { Difficulty } from '../l4_domain/SnakeSimulationService';
 
 export interface SnakePersistedState extends Record<string, unknown> {
   language: SupportedLocale;

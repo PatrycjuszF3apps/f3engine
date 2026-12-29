@@ -1,7 +1,10 @@
-import { ControlEvent } from '../../../l2_runtime/input/ControlEvents';
+import type {
+  IVirtualSurface,
+  VirtualRect,
+} from '../../../l1_infrastructure/VirtualSurface';
+import type { ControlEvent } from '../../../l2_runtime/input/ControlEvents';
 import { ControlNode } from '../../../l2_runtime/nodes/ControlNode';
-import { IVirtualSurface, VirtualRect } from '../../../l1_infrastructure/VirtualSurface';
-import { DynamicText, resolveText } from './BasicControls';
+import { type DynamicText, resolveText } from './BasicControls';
 
 export interface MenuChoiceOptionDescriptor<V = string> {
   label: DynamicText;
@@ -306,8 +309,7 @@ export class MenuChoiceItemControl<V = string> extends ControlNode<
 }
 
 export type ManagedMenuItemNode =
-  | MenuActionItemControl
-  | MenuChoiceItemControl<string>;
+  MenuActionItemControl | MenuChoiceItemControl<string>;
 
 export interface MenuListControlProps {
   items: MenuItemDescriptor[];
@@ -345,10 +347,7 @@ export class MenuListControl extends ControlNode<
     this.syncChildSelectionStates();
   }
 
-  public setItems(
-    items: MenuItemDescriptor[],
-    preserveSelection = true
-  ): this {
+  public setItems(items: MenuItemDescriptor[], preserveSelection = true): this {
     const prevIdx = preserveSelection ? this.state.selectedIndex : 0;
     this.props = { ...this.props, items };
     this.rebuildItemNodes(items);
@@ -362,8 +361,7 @@ export class MenuListControl extends ControlNode<
 
   public setSelectedIndex(index: number): void {
     const count = this.itemNodes.length;
-    const clamped =
-      count === 0 ? 0 : Math.max(0, Math.min(index, count - 1));
+    const clamped = count === 0 ? 0 : Math.max(0, Math.min(index, count - 1));
     if (this.state.selectedIndex !== clamped) {
       this.setState({ selectedIndex: clamped }, false);
     }

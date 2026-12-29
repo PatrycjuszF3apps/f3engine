@@ -1,10 +1,10 @@
 import {
   ControlNode,
-  IVirtualSurface,
-  PaletteColorToken,
-  VirtualRect,
+  type IVirtualSurface,
+  type PaletteColorToken,
+  type VirtualRect,
 } from '../../../../engine';
-import { AnimatedBackdropEntity } from '../l4_domain/BackdropUniverseService';
+import type { AnimatedBackdropEntity } from '../l4_domain/BackdropUniverseService';
 
 export interface AnimatedBackdropNodeProps {
   readonly entityId: string;
@@ -154,12 +154,7 @@ export class AnimatedBackdropNode extends ControlNode<AnimatedBackdropNodeProps>
     const cx = rect.x + Math.floor(rect.width / 2);
     const cy = rect.y + Math.floor(rect.height / 2);
     const pulseR = 6 + Math.round((Math.sin(t * 1.6) + 1) * 4);
-    surface.fillCircle(
-      cx,
-      cy,
-      pulseR,
-      pixelated ? 'border' : 'panelBg'
-    );
+    surface.fillCircle(cx, cy, pulseR, pixelated ? 'border' : 'panelBg');
 
     const count = 28;
     for (let i = 0; i < count; i++) {
@@ -168,9 +163,7 @@ export class AnimatedBackdropNode extends ControlNode<AnimatedBackdropNodeProps>
       const hashY = (i * 97 + i * i * 31 + 41) % 991;
       const sx = rect.x + 2 + Math.floor((hashX + t * layerSpeed) % w);
       const sy =
-        rect.y +
-        2 +
-        Math.floor((hashY + Math.sin(t * 0.8 + i) * 4 + h) % h);
+        rect.y + 2 + Math.floor((hashY + Math.sin(t * 0.8 + i) * 4 + h) % h);
       const token: PaletteColorToken =
         i % 4 === 0
           ? 'textMain'
@@ -195,10 +188,8 @@ export class AnimatedBackdropNode extends ControlNode<AnimatedBackdropNodeProps>
     const amp = Math.max(4, Math.floor(rect.height * 0.34));
     for (let dx = 0; dx < rect.width; dx += 2) {
       const x = rect.x + dx;
-      const y1 =
-        midY + Math.round(Math.sin(dx * 0.09 + t * 2.2) * amp * 0.75);
-      const y2 =
-        midY + Math.round(Math.cos(dx * 0.06 - t * 1.7) * amp * 0.55);
+      const y1 = midY + Math.round(Math.sin(dx * 0.09 + t * 2.2) * amp * 0.75);
+      const y2 = midY + Math.round(Math.cos(dx * 0.06 - t * 1.7) * amp * 0.55);
       surface.drawLine(
         x,
         y1,
@@ -224,7 +215,7 @@ export class AnimatedBackdropNode extends ControlNode<AnimatedBackdropNodeProps>
       const dropSpeed = 16 + (c % 5) * 7;
       const headY =
         rect.y +
-        Math.floor(((c * 19 + t * dropSpeed) % Math.max(1, rect.height)));
+        Math.floor((c * 19 + t * dropSpeed) % Math.max(1, rect.height));
       for (let tail = 0; tail < 6; tail++) {
         const py = headY - tail * 3;
         if (py >= rect.y && py < rect.y + rect.height) {
@@ -320,18 +311,14 @@ export class AnimatedBackdropNode extends ControlNode<AnimatedBackdropNodeProps>
   ): void {
     const cx = rect.x + Math.floor(rect.width / 2);
     const cy = rect.y + Math.floor(rect.height / 2);
-    const maxR = Math.max(6, Math.floor(Math.min(rect.width, rect.height) * 0.42));
+    const maxR = Math.max(
+      6,
+      Math.floor(Math.min(rect.width, rect.height) * 0.42)
+    );
 
     surface.drawLine(rect.x + 2, cy, rect.x + rect.width - 3, cy, 'border');
     surface.drawLine(cx, rect.y + 2, cx, rect.y + rect.height - 3, 'border');
-    surface.strokeRect(
-      cx - maxR,
-      cy - maxR,
-      maxR * 2,
-      maxR * 2,
-      'border',
-      1
-    );
+    surface.strokeRect(cx - maxR, cy - maxR, maxR * 2, maxR * 2, 'border', 1);
 
     const angle = t * 1.9;
     const tipX = cx + Math.round(Math.cos(angle) * maxR);

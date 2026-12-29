@@ -1,9 +1,9 @@
-import { IL4ToL3BoundaryPort } from '../../di/EngineKernel';
+import type { IL4ToL3BoundaryPort } from '../../di/EngineKernel';
 import { L4DomainServiceRegistrar } from '../../di/ServiceRegistrar';
-import { L4FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
+import type { L4FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
 import {
   DefaultDomainDepthPolicyService,
-  IDomainDepthPolicyService,
+  type IDomainDepthPolicyService,
 } from './DomainDepthPolicyService';
 import { L4_TOKENS } from './L4Tokens';
 

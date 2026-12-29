@@ -1,12 +1,15 @@
-import { PaletteColorToken } from '../l1_infrastructure/Palette';
-import { IVirtualSurface, VirtualRect } from '../l1_infrastructure/VirtualSurface';
+import type { PaletteColorToken } from '../l1_infrastructure/Palette';
 import {
-  TextAlign,
+  type TextAlign,
   VirtualFont,
-  VirtualFontRef,
-  VirtualFontSpec,
+  type VirtualFontRef,
+  type VirtualFontSpec,
 } from '../l1_infrastructure/VirtualFont';
-import { VirtualViewport } from '../l1_infrastructure/VirtualViewport';
+import type {
+  IVirtualSurface,
+  VirtualRect,
+} from '../l1_infrastructure/VirtualSurface';
+import type { VirtualViewport } from '../l1_infrastructure/VirtualViewport';
 
 export interface VirtualUITheme {
   bgOuter: PaletteColorToken;
@@ -78,7 +81,10 @@ export class VirtualUIDecorator {
   private hoveredRegionId: string | null = null;
   private modalActive = false;
 
-  constructor(viewport: VirtualViewport, theme: VirtualUITheme = DEFAULT_UI_THEME) {
+  constructor(
+    viewport: VirtualViewport,
+    theme: VirtualUITheme = DEFAULT_UI_THEME
+  ) {
     this.viewport = viewport;
     this.theme = { ...theme };
     if (theme.bodyFont) {
@@ -227,7 +233,14 @@ export class VirtualUIDecorator {
     }
 
     if (radius > 0) {
-      surface.fillRoundRect(rect.x, rect.y, rect.width, rect.height, radius, bg);
+      surface.fillRoundRect(
+        rect.x,
+        rect.y,
+        rect.width,
+        rect.height,
+        radius,
+        bg
+      );
       surface.strokeRoundRect(
         rect.x,
         rect.y,
@@ -375,7 +388,12 @@ export class VirtualUIDecorator {
     );
     const valueFont =
       headingAtScale.width > rect.width - 4 ? labelFont : headingFont;
-    const valMetrics = surface.measureText(value, valScale, undefined, valueFont);
+    const valMetrics = surface.measureText(
+      value,
+      valScale,
+      undefined,
+      valueFont
+    );
 
     const totalContentH = labelMetrics.height + valMetrics.height + 3;
     const startY = Math.round(rect.y + (rect.height - totalContentH) / 2);
@@ -406,7 +424,8 @@ export class VirtualUIDecorator {
     const surface = this.getSurface();
     const font = options.font ?? this.getBodyFont();
     const layer = options.layer ?? 'hud';
-    const hovered = this.isHovered(id) && (!this.modalActive || layer === 'modal');
+    const hovered =
+      this.isHovered(id) && (!this.modalActive || layer === 'modal');
     const highlighted = Boolean(options.active || hovered);
 
     const bgColor = options.accent
@@ -431,7 +450,8 @@ export class VirtualUIDecorator {
     });
 
     const uiScale = this.viewport.getUIScale();
-    const candidateScale = options.fontScale ?? (uiScale >= 1.75 && rect.height >= 28 ? 2 : 1);
+    const candidateScale =
+      options.fontScale ?? (uiScale >= 1.75 && rect.height >= 28 ? 2 : 1);
     const measuredAtCandidate = surface.measureText(
       label,
       candidateScale,

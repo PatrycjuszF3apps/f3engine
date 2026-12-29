@@ -1,4 +1,4 @@
-import {
+import type {
   IL3BoundaryPort,
   ILayerElevationService,
   LayerElevationDirectiveDTO,

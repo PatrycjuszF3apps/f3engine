@@ -43,6 +43,11 @@ The repository is structured into four strictly separated layers bundled into de
   - `npm run dev` – Starts the Vite development server (`http://localhost:5173/`).
   - `npm run build` – Runs full TypeScript typechecking (`tsc`) and builds production bundles into `dist/`.
   - `npm run preview` – Serves the production build locally.
+  - `npm run lint` – Runs Biome formatting and single-file lint checks (`biome.json`).
+  - `npm run lint:fix` – Applies safe Biome formatting and lint fixes.
+  - `npm run lint:boundaries` – Runs minimal ESLint (`eslint.config.mjs`) enforcing 4-layer DDD and 4-bundle import boundaries (`boundaries/dependencies`).
+  - `npm run lint:graph` – Runs `dependency-cruiser` (`.dependency-cruiser.cjs`) checking whole-graph runtime circular dependencies and orphan modules.
+  - `npm run check` – Runs the full local and CI verification suite (`lint` + `lint:boundaries` + `lint:graph` + `build`).
   - `npm run compile-font` – Compiles `.otb`/`.ttf`/`.bdf` bitmap fonts into `VirtualFontSpec` 1-bit pixel masks with national locale character presets (`en`, `pl`, `de`, `cs`, `fi`, `latin-ext`).
 
 ---
@@ -75,6 +80,6 @@ After modifying rendering logic, UI layouts, services, or CSS styles:
 
 - [`README.md`](./README.md) – Repository overview, directory layout, screenshots, and quick start guide.
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) – Detailed multi-bundle architecture, 4-layer DDD lifecycle & per-layer DI (`EngineKernel`, `*.registrar.ts`), Node & Control graph, Normalized Input Router, `UIKit.ClassicV1` namespace, `EngineDebugHooks` contract, and rendering pipeline.
-- [`docs/DECISION_LOG.md`](./docs/DECISION_LOG.md) – Architectural Decision Records (`ADR-001` through `ADR-007`) logging foundational design choices and trade-offs.
+- [`docs/DECISION_LOG.md`](./docs/DECISION_LOG.md) – Architectural Decision Records (`ADR-001` through `ADR-008`) logging foundational design choices and trade-offs.
 - [`docs/ROADMAP.md`](./docs/ROADMAP.md) – Non-linear idea map for engine spatial/board sub-modules, visual effects, physics, and DX enhancements.
 - `demos/games/*/README.md` – Co-located application architecture guides and Game Design Documents (GDDs) for each self-contained reference demo registered in [`demos/html5_launcher/demoRegistry.ts`](./demos/html5_launcher/demoRegistry.ts).

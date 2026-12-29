@@ -1,6 +1,6 @@
 import { L4DomainServiceRegistrar } from '../../../../engine';
 import {
-  ISnakeSimulationService,
+  type ISnakeSimulationService,
   SNAKE_L4_TOKENS,
   SnakeSimulationService,
 } from './SnakeSimulationService';

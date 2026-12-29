@@ -1,4 +1,4 @@
-import { I18nManager, createServiceToken } from '../../../../engine';
+import { createServiceToken, I18nManager } from '../../../../engine';
 import en from '../locales/en.json';
 import pl from '../locales/pl.json';
 

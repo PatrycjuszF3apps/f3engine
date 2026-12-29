@@ -74,7 +74,10 @@ export function isEngineVersionCompatible(
   const target = parseSemVer(rawConstraint);
 
   if (!runtime || !target) {
-    return rawConstraint.replace(/^[vV]/, '') === runtimeEngineVersion.replace(/^[vV]/, '');
+    return (
+      rawConstraint.replace(/^[vV]/, '') ===
+      runtimeEngineVersion.replace(/^[vV]/, '')
+    );
   }
 
   if (rawConstraint.startsWith('^')) {

@@ -1,8 +1,8 @@
 import { L2RuntimeServiceRegistrar } from '../../di/ServiceRegistrar';
-import { L2FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
+import type { L2FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
 import {
   DefaultInsertionChildOrderService,
-  IChildOrderService,
+  type IChildOrderService,
 } from './ChildOrderService';
 import { L2_TOKENS } from './L2Tokens';
 

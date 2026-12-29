@@ -1,20 +1,20 @@
 import {
   EngineKernel,
-  EngineKernelConfig,
-  LayeredRegistrarSet,
+  type EngineKernelConfig,
+  type LayeredRegistrarSet,
 } from '../../di/EngineKernel';
 import { DefaultFrameClockTelemetryServiceRegistrar } from '../../l1_infrastructure/services/FrameClockTelemetryService.registrar';
-import { VirtualRect } from '../../l1_infrastructure/VirtualSurface';
-import { VirtualViewport } from '../../l1_infrastructure/VirtualViewport';
-import { DefaultLayerElevationServiceRegistrar } from '../../l3_interaction/services/LayerElevationService.registrar';
+import type { VirtualRect } from '../../l1_infrastructure/VirtualSurface';
+import type { VirtualViewport } from '../../l1_infrastructure/VirtualViewport';
 import { L3_TOKENS } from '../../l3_interaction/services/L3Tokens';
+import { DefaultLayerElevationServiceRegistrar } from '../../l3_interaction/services/LayerElevationService.registrar';
 import {
   VirtualUIDecorator,
-  VirtualUITheme,
+  type VirtualUITheme,
 } from '../../l3_interaction/VirtualUIDecorator';
 import { DefaultDomainDepthPolicyServiceRegistrar } from '../../l4_domain/services/DomainDepthPolicyService.registrar';
 import { L4_TOKENS } from '../../l4_domain/services/L4Tokens';
-import { InputKeyBindings, InputRouter } from '../input/InputRouter';
+import { type InputKeyBindings, InputRouter } from '../input/InputRouter';
 import { DefaultChildOrderServiceRegistrar } from '../services/ChildOrderService.registrar';
 import { DefaultHitTestServiceRegistrar } from '../services/HitTestService.registrar';
 import { L2_TOKENS } from '../services/L2Tokens';
@@ -54,9 +54,7 @@ export const DEFAULT_ENGINE_REGISTRARS: LayeredRegistrarSet = {
  * `VirtualUIDecorator`, `NodeTreeProcessor`, `InputRouter`, and the `requestAnimationFrame` loop.
  */
 export class AppRootNode<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TProps extends object = Record<string, any>,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TState extends object = Record<string, any>,
 > extends ContainerNode<TProps, TState> {
   protected readonly viewport: VirtualViewport;

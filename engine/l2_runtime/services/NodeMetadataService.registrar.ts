@@ -1,10 +1,10 @@
-import { IL2FromL3BoundaryPort } from '../../di/EngineKernel';
+import type { IL2FromL3BoundaryPort } from '../../di/EngineKernel';
 import { L2RuntimeServiceRegistrar } from '../../di/ServiceRegistrar';
-import { L2FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
+import type { L2FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
 import { L2_TOKENS } from './L2Tokens';
 import {
   DefaultNodeMetadataService,
-  INodeMetadataService,
+  type INodeMetadataService,
 } from './NodeMetadataService';
 
 /**

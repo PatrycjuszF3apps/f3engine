@@ -1,5 +1,5 @@
-import { VirtualRect } from '../l1_infrastructure/VirtualSurface';
-import { VirtualUIDecorator } from './VirtualUIDecorator';
+import type { VirtualRect } from '../l1_infrastructure/VirtualSurface';
+import type { VirtualUIDecorator } from './VirtualUIDecorator';
 
 export interface OverlayPromptConfig {
   /** Optional target bounding rectangle on the virtual pixel grid */
@@ -50,7 +50,10 @@ export class OverlayManager {
       const onKeyDown = (event: KeyboardEvent) => {
         if (IGNORED_MODIFIER_KEYS.has(event.code)) return;
         const target = event.target as HTMLElement | null;
-        if (target && (target.tagName === 'INPUT' || target.tagName === 'SELECT')) {
+        if (
+          target &&
+          (target.tagName === 'INPUT' || target.tagName === 'SELECT')
+        ) {
           return;
         }
         event.preventDefault();
@@ -119,7 +122,10 @@ export class OverlayManager {
     const msgScale = Math.max(0.75, Math.min(1.15, 0.85 * uiScale));
     const badgeScale = Math.max(0.75, Math.min(1.1, 0.8 * uiScale));
 
-    const boxW = Math.min(area.width - 12, Math.max(170, Math.round(area.width * 0.92)));
+    const boxW = Math.min(
+      area.width - 12,
+      Math.max(170, Math.round(area.width * 0.92))
+    );
     const padX = 8;
     const padY = 6;
     const innerW = boxW - padX * 2;

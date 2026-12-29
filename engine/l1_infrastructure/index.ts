@@ -1,77 +1,77 @@
-export { GameLoop, type GameLoopCallbacks } from './GameLoop';
-export { StorageStore, type StoreListener } from './StorageStore';
-export {
-  ColorPalette,
-  type PaletteColorToken,
-  type PaletteIndex,
-  type PaletteDefinition,
-  type RGBAColor,
-} from './Palette';
-export {
-  VirtualFont,
-  DEFAULT_FONT_ID,
-  F3_RETRO_5X7_FONT,
-  type CompiledGlyph,
-  type VirtualFontSpec,
-  type VirtualFontRef,
-  type TextAlign,
-  type VirtualTextOptions,
-  type PixelPlotter,
-} from './VirtualFont';
 export {
   HP_100LX_6X8_FONT,
   IBM_BIOS_8X8_FONT,
   IBM_CGATHIN_8X8_FONT,
 } from './fonts';
+export { GameLoop, type GameLoopCallbacks } from './GameLoop';
 export {
-  CHARSET_PRESETS,
-  compileSfntBitmapFont,
-  compileBdfFont,
-  synthesizeNationalGlyph,
-  resolveTargetCharacters,
-  validateFontLocaleCoverage,
-  type CharsetPresetId,
-  type FontCompileOptions,
-  type FontCoverageReport,
-} from './VirtualFontCompiler';
+  type GamepadAction,
+  type GamepadCallbacks,
+  type GamepadDirection,
+  GamepadManager,
+} from './GamepadManager';
 export {
-  VirtualFramebuffer,
-  type IVirtualSurface,
-  type VirtualRect,
-} from './VirtualSurface';
+  ColorPalette,
+  type PaletteColorToken,
+  type PaletteDefinition,
+  type PaletteIndex,
+  type RGBAColor,
+} from './Palette';
 export {
   Canvas2DRendererBackend,
-  WebGLRendererBackend,
   type IRendererBackend,
   type RendererBackendType,
   type RendererRuntimeInfo,
+  WebGLRendererBackend,
 } from './RendererBackend';
-export {
-  VirtualViewport,
-  computeHeightForAspectRatio,
-  ASPECT_RATIO_VALUES,
-  type ViewportAspectRatio,
-  type VirtualPointerEvent,
-  type VirtualViewportState,
-  type VirtualViewportConfig,
-  type ViewportStateListener,
-  type EngineDebugHooks,
-} from './VirtualViewport';
-export {
-  VideoFilterManager,
-  type VideoFilterType,
-  type VideoFilterPalette,
-} from './VideoFilter';
-export {
-  GamepadManager,
-  type GamepadDirection,
-  type GamepadAction,
-  type GamepadCallbacks,
-} from './GamepadManager';
-export { L1_TOKENS } from './services/L1Tokens';
+export { StorageStore, type StoreListener } from './StorageStore';
 export {
   DefaultFrameClockTelemetryService,
-  type IFrameClockTelemetryService,
   type FrameTelemetrySnapshot,
+  type IFrameClockTelemetryService,
 } from './services/FrameClockTelemetryService';
 export { DefaultFrameClockTelemetryServiceRegistrar } from './services/FrameClockTelemetryService.registrar';
+export { L1_TOKENS } from './services/L1Tokens';
+export {
+  VideoFilterManager,
+  type VideoFilterPalette,
+  type VideoFilterType,
+} from './VideoFilter';
+export {
+  type CompiledGlyph,
+  DEFAULT_FONT_ID,
+  F3_RETRO_5X7_FONT,
+  type PixelPlotter,
+  type TextAlign,
+  VirtualFont,
+  type VirtualFontRef,
+  type VirtualFontSpec,
+  type VirtualTextOptions,
+} from './VirtualFont';
+export {
+  CHARSET_PRESETS,
+  type CharsetPresetId,
+  compileBdfFont,
+  compileSfntBitmapFont,
+  type FontCompileOptions,
+  type FontCoverageReport,
+  resolveTargetCharacters,
+  synthesizeNationalGlyph,
+  validateFontLocaleCoverage,
+} from './VirtualFontCompiler';
+export {
+  type IVirtualSurface,
+  VirtualFramebuffer,
+  type VirtualRect,
+} from './VirtualSurface';
+export {
+  ASPECT_RATIO_VALUES,
+  computeHeightForAspectRatio,
+  type EngineDebugHooks,
+  type ViewportAspectRatio,
+  type ViewportStateListener,
+  type VirtualPointerEvent,
+  VirtualViewport,
+  type VirtualViewportConfig,
+  type VirtualViewportState,
+} from './VirtualViewport';

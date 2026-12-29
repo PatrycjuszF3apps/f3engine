@@ -1,40 +1,28 @@
+import type { AppManifest } from '../../../engine';
 import {
-  AppManifest,
-  EngineDebugHooks,
   HP_100LX_6X8_FONT,
-  I18nManager,
   IBM_BIOS_8X8_FONT,
   StorageStore,
   VideoFilterManager,
   VirtualUIDecorator,
   VirtualViewport,
 } from '../../../engine';
+import type { DemoSession } from '../demoSession';
 import {
+  createSnakePalettes,
   DEFAULT_SNAKE_STATE,
   SNAKE_VIEWPORT_DEFAULTS,
-  SnakePersistedState,
-  createSnakePalettes,
+  type SnakePersistedState,
 } from './l1_infrastructure/SnakeSettingsRepository';
 import { SnakeAppRootNode } from './l2_runtime/SnakeAppRootNode';
-import {
-  StringId,
-  SupportedLocale,
-  createGameI18n,
-} from './l3_interaction/SnakeI18nService';
+import { createGameI18n } from './l3_interaction/SnakeI18nService';
 import manifestData from './manifest.json';
 
 export const SNAKE_MANIFEST: AppManifest = manifestData;
 
 const STORAGE_KEY = 'f3engine_snake_settings_v1';
 
-export interface DemoSession {
-  readonly id: string;
-  readonly name: string;
-  readonly manifest: AppManifest;
-  readonly hooks: EngineDebugHooks;
-  readonly i18n: I18nManager<SupportedLocale, StringId>;
-  dispose(): void;
-}
+export type { DemoSession };
 
 /**
  * Mounts an instance of the Classic Snake demo organized around the
@@ -86,47 +74,47 @@ export function mountSnakeDemo(container: HTMLElement): DemoSession {
 }
 
 export {
-  SnakeSettingsRepository,
+  createSnakePalettes,
+  DEFAULT_SNAKE_STATE,
+  type ISnakeSettingsRepository,
   SNAKE_L1_TOKENS,
   SNAKE_VIEWPORT_DEFAULTS,
-  DEFAULT_SNAKE_STATE,
-  createSnakePalettes,
-  type ISnakeSettingsRepository,
   type SnakePersistedState,
+  SnakeSettingsRepository,
 } from './l1_infrastructure/SnakeSettingsRepository';
 export { SnakeSettingsRepositoryRegistrar } from './l1_infrastructure/SnakeSettingsRepository.registrar';
-export {
-  SnakeBoardNode,
-  type SnakeBoardProps,
-  type SnakeBoardState,
-} from './l2_runtime/SnakeBoardNode';
 export {
   SnakeAppRootNode,
   type SnakeAppRootProps,
   type SnakeAppRootState,
 } from './l2_runtime/SnakeAppRootNode';
 export {
-  SnakeI18nService,
-  SNAKE_L3_TOKENS,
-  LOCALE_ASSETS,
+  SnakeBoardNode,
+  type SnakeBoardProps,
+  type SnakeBoardState,
+} from './l2_runtime/SnakeBoardNode';
+export {
   createGameI18n,
   type ISnakeI18nService,
-  type SupportedLocale,
+  LOCALE_ASSETS,
+  SNAKE_L3_TOKENS,
+  SnakeI18nService,
   type StringId,
+  type SupportedLocale,
 } from './l3_interaction/SnakeI18nService';
 export { SnakeI18nServiceRegistrar } from './l3_interaction/SnakeI18nService.registrar';
 export {
-  SnakeSimulationService,
-  SNAKE_L4_TOKENS,
   DIFFICULTY_PRESETS,
-  type ISnakeSimulationService,
-  type Direction,
   type Difficulty,
   type DifficultyPreset,
-  type GameStatus,
-  type Point,
+  type Direction,
   type GameStats,
+  type GameStatus,
+  type ISnakeSimulationService,
+  type Point,
+  SNAKE_L4_TOKENS,
   type SnakeDomainGridState,
+  SnakeSimulationService,
   type SnakeTickResult,
 } from './l4_domain/SnakeSimulationService';
 export { SnakeSimulationServiceRegistrar } from './l4_domain/SnakeSimulationService.registrar';

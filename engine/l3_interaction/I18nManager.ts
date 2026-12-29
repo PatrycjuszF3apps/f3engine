@@ -1,27 +1,24 @@
 export type TranslationDictionary = Record<string, string>;
 export type I18nParams = Record<string, string | number>;
-export type LocaleChangeListener<L extends string = string> = (locale: L) => void;
+export type LocaleChangeListener<L extends string = string> = (
+  locale: L
+) => void;
 
 /**
  * Universal internationalization manager in the engine layer.
  * Manages locale dictionaries, `{param}` string interpolation, and reactive locale subscriptions.
  */
-export class I18nManager<
-  L extends string = string,
-  K extends string = string,
-> {
+export class I18nManager<L extends string = string, K extends string = string> {
   private readonly dictionaries: Record<L, Record<K, string>>;
   private currentLocale: L;
   private readonly listeners = new Set<LocaleChangeListener<L>>();
 
-  constructor(
-    dictionaries: Record<L, Record<K, string>>,
-    initialLocale: L
-  ) {
+  constructor(dictionaries: Record<L, Record<K, string>>, initialLocale: L) {
     this.dictionaries = dictionaries;
-    this.currentLocale = initialLocale in dictionaries
-      ? initialLocale
-      : (Object.keys(dictionaries)[0] as L);
+    this.currentLocale =
+      initialLocale in dictionaries
+        ? initialLocale
+        : (Object.keys(dictionaries)[0] as L);
     this.syncDocumentLang();
   }
 
@@ -75,7 +72,8 @@ export class I18nManager<
       }
     });
 
-    const titleElements = root.querySelectorAll<HTMLElement>('[data-i18n-title]');
+    const titleElements =
+      root.querySelectorAll<HTMLElement>('[data-i18n-title]');
     titleElements.forEach((el) => {
       const key = el.dataset.i18nTitle as K | undefined;
       if (key) {
@@ -83,7 +81,9 @@ export class I18nManager<
       }
     });
 
-    const ariaElements = root.querySelectorAll<HTMLElement>('[data-i18n-aria-label]');
+    const ariaElements = root.querySelectorAll<HTMLElement>(
+      '[data-i18n-aria-label]'
+    );
     ariaElements.forEach((el) => {
       const key = el.dataset.i18nAriaLabel as K | undefined;
       if (key) {

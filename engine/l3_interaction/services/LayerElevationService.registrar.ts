@@ -1,10 +1,10 @@
-import { IL3BoundaryPort } from '../../di/EngineKernel';
+import type { IL3BoundaryPort } from '../../di/EngineKernel';
 import { L3InteractionServiceRegistrar } from '../../di/ServiceRegistrar';
-import { L3FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
+import type { L3FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
 import { L3_TOKENS } from './L3Tokens';
 import {
   DefaultLayerElevationService,
-  ILayerElevationService,
+  type ILayerElevationService,
 } from './LayerElevationService';
 
 /**
@@ -17,9 +17,7 @@ export class DefaultLayerElevationServiceRegistrar extends L3InteractionServiceR
   public readonly provides = L3_TOKENS.LayerElevationService;
   public readonly inject = [L3_TOKENS.BoundaryPort] as const;
 
-  public createInstance(
-    boundaryPort: IL3BoundaryPort
-  ): ILayerElevationService {
+  public createInstance(boundaryPort: IL3BoundaryPort): ILayerElevationService {
     return new DefaultLayerElevationService(boundaryPort);
   }
 

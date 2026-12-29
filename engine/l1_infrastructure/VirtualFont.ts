@@ -1,13 +1,13 @@
-import { PaletteColorToken } from './Palette';
-import {
-  CHARSET_PRESETS,
-  synthesizeNationalGlyph,
-} from './VirtualFontCompiler';
 import {
   HP_100LX_6X8_FONT,
   IBM_BIOS_8X8_FONT,
   IBM_CGATHIN_8X8_FONT,
 } from './fonts';
+import type { PaletteColorToken } from './Palette';
+import {
+  CHARSET_PRESETS,
+  synthesizeNationalGlyph,
+} from './VirtualFontCompiler';
 
 export type TextAlign = 'left' | 'center' | 'right';
 
@@ -62,7 +62,7 @@ const GLYPHS_5X7: Record<string, readonly string[]> = {
   '!': ['00100', '00100', '00100', '00100', '00100', '00000', '00100'],
   '"': ['01010', '01010', '01010', '00000', '00000', '00000', '00000'],
   '#': ['01010', '11111', '01010', '01010', '11111', '01010', '00000'],
-  '$': ['00100', '01111', '10100', '01110', '00101', '11110', '00100'],
+  $: ['00100', '01111', '10100', '01110', '00101', '11110', '00100'],
   '%': ['11001', '11010', '00100', '01000', '10110', '00110', '00000'],
   '&': ['01100', '10010', '10100', '01000', '10101', '10010', '01101'],
   "'": ['00100', '00100', '00000', '00000', '00000', '00000', '00000'],
@@ -348,9 +348,7 @@ export class VirtualFont {
     for (let i = 0; i < chars.length; i++) {
       const ch = chars[i];
       const glyph =
-        spec.glyphs[ch] ??
-        spec.glyphs[ch.toUpperCase()] ??
-        spec.fallbackGlyph;
+        spec.glyphs[ch] ?? spec.glyphs[ch.toUpperCase()] ?? spec.fallbackGlyph;
       const adv = (glyph.advance ?? glyph.width) * normScale;
       totalWidth += adv;
       if (i < chars.length - 1) {
@@ -503,9 +501,7 @@ export class VirtualFont {
 
     for (const ch of chars) {
       const glyph =
-        spec.glyphs[ch] ??
-        spec.glyphs[ch.toUpperCase()] ??
-        spec.fallbackGlyph;
+        spec.glyphs[ch] ?? spec.glyphs[ch.toUpperCase()] ?? spec.fallbackGlyph;
 
       const srcW = glyph.width;
       const srcH = glyph.height;

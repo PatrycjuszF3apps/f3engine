@@ -1,10 +1,10 @@
 import {
-  IL3BoundaryPort,
-  ILayerElevationService,
-  L3FramePhase,
-  L3InteractionServiceRegistrar,
+  type IL3BoundaryPort,
+  type ILayerElevationService,
   L3_TOKENS,
-  PipelineSlotBinding,
+  type L3FramePhase,
+  L3InteractionServiceRegistrar,
+  type PipelineSlotBinding,
 } from '../../../../engine';
 import { StageLayerInteractionService } from './StageLayerInteractionService';
 
@@ -19,9 +19,7 @@ export class StageLayerInteractionServiceRegistrar extends L3InteractionServiceR
   public readonly provides = L3_TOKENS.LayerElevationService;
   public readonly inject = [L3_TOKENS.BoundaryPort] as const;
 
-  public createInstance(
-    boundaryPort: IL3BoundaryPort
-  ): ILayerElevationService {
+  public createInstance(boundaryPort: IL3BoundaryPort): ILayerElevationService {
     return new StageLayerInteractionService(boundaryPort);
   }
 

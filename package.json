@@ -8,9 +8,20 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "lint:boundaries": "eslint .",
+    "lint:graph": "depcruise engine degub_bar demos --config .dependency-cruiser.cjs",
+    "check": "npm run lint && npm run lint:boundaries && npm run lint:graph && npm run build",
     "compile-font": "node scripts/compile-font.ts"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@typescript-eslint/parser": "^8.79.0",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-boundaries": "^7.4.5",
     "typescript": "^5.7.2",
     "vite": "^6.2.0"
   }

@@ -1,8 +1,11 @@
-import { L1InfrastructureServiceRegistrar, StorageStore } from '../../../../engine';
 import {
-  ILayersSettingsRepository,
+  L1InfrastructureServiceRegistrar,
+  type StorageStore,
+} from '../../../../engine';
+import {
+  type ILayersSettingsRepository,
   LAYERS_L1_TOKENS,
-  LayersPersistedState,
+  type LayersPersistedState,
   LayersSettingsRepository,
 } from './LayersSettingsRepository';
 

@@ -60,9 +60,14 @@ export class ColorPalette {
    * Resolves a color token or HEX string strictly to an index in the declared palette.
    * If a raw color is not directly defined, it quantizes to the nearest RGB entry in the palette.
    */
-  public resolveIndex(colorOrToken: PaletteColorToken | PaletteIndex): PaletteIndex {
+  public resolveIndex(
+    colorOrToken: PaletteColorToken | PaletteIndex
+  ): PaletteIndex {
     if (typeof colorOrToken === 'number') {
-      const clamped = Math.max(0, Math.min(this.tokens.length - 1, Math.floor(colorOrToken)));
+      const clamped = Math.max(
+        0,
+        Math.min(this.tokens.length - 1, Math.floor(colorOrToken))
+      );
       return clamped;
     }
 
@@ -115,7 +120,12 @@ export class ColorPalette {
     return this.tokens.length;
   }
 
-  public getEntries(): ReadonlyArray<{ index: number; token: string; hex: string; rgba: RGBAColor }> {
+  public getEntries(): ReadonlyArray<{
+    index: number;
+    token: string;
+    hex: string;
+    rgba: RGBAColor;
+  }> {
     return this.tokens.map((token, index) => ({
       index,
       token,

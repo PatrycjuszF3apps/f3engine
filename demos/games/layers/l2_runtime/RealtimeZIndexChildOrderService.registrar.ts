@@ -1,10 +1,10 @@
 import {
-  IChildOrderService,
-  INodeMetadataService,
-  L2FramePhase,
-  L2RuntimeServiceRegistrar,
+  type IChildOrderService,
+  type INodeMetadataService,
   L2_TOKENS,
-  PipelineSlotBinding,
+  type L2FramePhase,
+  L2RuntimeServiceRegistrar,
+  type PipelineSlotBinding,
 } from '../../../../engine';
 import { RealtimeZIndexChildOrderService } from './RealtimeZIndexChildOrderService';
 

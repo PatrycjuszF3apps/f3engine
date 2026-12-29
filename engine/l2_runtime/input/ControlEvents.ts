@@ -1,4 +1,4 @@
-import { VirtualPointerEvent } from '../../l1_infrastructure/VirtualViewport';
+import type { VirtualPointerEvent } from '../../l1_infrastructure/VirtualViewport';
 
 export type ControlDirection = 'UP' | 'DOWN' | 'LEFT' | 'RIGHT';
 
@@ -12,10 +12,7 @@ export type ControlAction =
   | 'FOCUS_PREV';
 
 export type ControlInputSource =
-  | 'keyboard'
-  | 'gamepad'
-  | 'pointer'
-  | 'virtual-control';
+  'keyboard' | 'gamepad' | 'pointer' | 'virtual-control';
 
 export type ControlDirectionPhase = 'pressed' | 'repeat' | 'released';
 
@@ -140,7 +137,9 @@ export function createActionControlEvent(
 
 export function createPointerControlEvent(
   pointerType: PointerControlType,
-  pointer: VirtualPointerEvent | { vx: number; vy: number; originalEvent?: MouseEvent }
+  pointer:
+    | VirtualPointerEvent
+    | { vx: number; vy: number; originalEvent?: MouseEvent }
 ): PointerControlEvent {
   const base = createBase('pointer');
   return {

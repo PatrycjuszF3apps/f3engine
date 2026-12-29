@@ -1,9 +1,12 @@
-import { ControlDirection } from '../../../l2_runtime/input/ControlEvents';
+import type { PaletteColorToken } from '../../../l1_infrastructure/Palette';
+import type { VirtualFontRef } from '../../../l1_infrastructure/VirtualFont';
+import type {
+  IVirtualSurface,
+  VirtualRect,
+} from '../../../l1_infrastructure/VirtualSurface';
+import type { ControlDirection } from '../../../l2_runtime/input/ControlEvents';
 import { ControlNode } from '../../../l2_runtime/nodes/ControlNode';
-import { PaletteColorToken } from '../../../l1_infrastructure/Palette';
-import { VirtualFontRef } from '../../../l1_infrastructure/VirtualFont';
-import { IVirtualSurface, VirtualRect } from '../../../l1_infrastructure/VirtualSurface';
-import { VirtualPanelOptions } from '../../VirtualUIDecorator';
+import type { VirtualPanelOptions } from '../../VirtualUIDecorator';
 
 export type DynamicText = string | (() => string);
 
@@ -259,8 +262,7 @@ export class ButtonControl extends ControlNode<ButtonControlProps> {
     const label = resolveText(this.props.label);
     const uiScale = ui.getViewport().getUIScale();
     const candidateScale =
-      this.props.fontScale ??
-      (uiScale >= 1.75 && bounds.height >= 28 ? 2 : 1);
+      this.props.fontScale ?? (uiScale >= 1.75 && bounds.height >= 28 ? 2 : 1);
     const measuredAtCandidate = surface.measureText(
       label,
       candidateScale,

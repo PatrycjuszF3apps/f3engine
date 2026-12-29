@@ -1,11 +1,11 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import type { VirtualFontSpec } from '../engine/l1_infrastructure/VirtualFont.ts';
 import {
   compileBdfFont,
   compileSfntBitmapFont,
   validateFontLocaleCoverage,
 } from '../engine/l1_infrastructure/VirtualFontCompiler.ts';
-import type { VirtualFontSpec } from '../engine/l1_infrastructure/VirtualFont.ts';
 
 interface CliArgs {
   input: string;
@@ -38,7 +38,8 @@ function parseArgs(argv: string[]): CliArgs {
 
   const input = map.get('input') ?? '';
   const output = map.get('output') ?? '';
-  const id = map.get('id') ?? path.basename(input, path.extname(input)).toLowerCase();
+  const id =
+    map.get('id') ?? path.basename(input, path.extname(input)).toLowerCase();
   const name = map.get('name') ?? id;
 
   if (!input || !output) {
@@ -68,7 +69,9 @@ function parseArgs(argv: string[]): CliArgs {
   };
 }
 
-function loadLocaleDictionaries(dirPath?: string): Array<Record<string, string>> {
+function loadLocaleDictionaries(
+  dirPath?: string
+): Array<Record<string, string>> {
   if (!dirPath || !fs.existsSync(dirPath)) return [];
   const dicts: Array<Record<string, string>> = [];
   for (const entry of fs.readdirSync(dirPath)) {

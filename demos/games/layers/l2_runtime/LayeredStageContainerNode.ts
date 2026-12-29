@@ -1,14 +1,14 @@
 import {
   ContainerNode,
-  ControlEvent,
-  IChildOrderService,
-  INodeMetadataService,
-  IVirtualSurface,
-  UIKit,
-  VirtualRect,
+  type ControlEvent,
+  type IChildOrderService,
+  type INodeMetadataService,
+  type IVirtualSurface,
+  type UIKit,
+  type VirtualRect,
 } from '../../../../engine';
-import { StageLayerInteractionService } from '../l3_interaction/StageLayerInteractionService';
-import { BackdropUniverseService } from '../l4_domain/BackdropUniverseService';
+import type { StageLayerInteractionService } from '../l3_interaction/StageLayerInteractionService';
+import type { BackdropUniverseService } from '../l4_domain/BackdropUniverseService';
 import { AnimatedBackdropNode } from './AnimatedBackdropNode';
 
 export interface LayeredStageContainerProps {

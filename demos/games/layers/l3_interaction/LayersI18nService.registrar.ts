@@ -1,10 +1,13 @@
-import { I18nManager, L3InteractionServiceRegistrar } from '../../../../engine';
 import {
-  ILayersI18nService,
+  type I18nManager,
+  L3InteractionServiceRegistrar,
+} from '../../../../engine';
+import {
+  type ILayersI18nService,
   LAYERS_L3_I18N_TOKEN,
   LayersI18nService,
-  LayersStringId,
-  SupportedLocale,
+  type LayersStringId,
+  type SupportedLocale,
 } from './LayersI18nService';
 
 /**

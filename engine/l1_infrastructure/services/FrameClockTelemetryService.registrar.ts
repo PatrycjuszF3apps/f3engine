@@ -1,8 +1,8 @@
 import { L1InfrastructureServiceRegistrar } from '../../di/ServiceRegistrar';
-import { L1FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
+import type { L1FramePhase, PipelineSlotBinding } from '../../di/ServiceTypes';
 import {
   DefaultFrameClockTelemetryService,
-  IFrameClockTelemetryService,
+  type IFrameClockTelemetryService,
 } from './FrameClockTelemetryService';
 import { L1_TOKENS } from './L1Tokens';
 

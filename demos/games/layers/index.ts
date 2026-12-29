@@ -1,5 +1,5 @@
 import {
-  AppManifest,
+  type AppManifest,
   HP_100LX_6X8_FONT,
   IBM_BIOS_8X8_FONT,
   StorageStore,
@@ -7,13 +7,12 @@ import {
   VirtualUIDecorator,
   VirtualViewport,
 } from '../../../engine';
-import type { DemoSession } from '../snake';
-import type { StringId } from '../snake';
+import type { DemoSession } from '../demoSession';
 import {
+  createLayersPalettes,
   DEFAULT_LAYERS_STATE,
   LAYERS_VIEWPORT_DEFAULTS,
-  LayersPersistedState,
-  createLayersPalettes,
+  type LayersPersistedState,
 } from './l1_infrastructure/LayersSettingsRepository';
 import { LayersAppRootNode } from './l2_runtime/LayersAppRootNode';
 import { createLayersI18n } from './l3_interaction/LayersI18nService';
@@ -65,10 +64,7 @@ export function mountLayersDemo(container: HTMLElement): DemoSession {
     name: LAYERS_MANIFEST.name,
     manifest: LAYERS_MANIFEST,
     hooks: viewport.getDebugHooks(),
-    // Cast compatible I18nManager instance for DebugToolbar shared debug.* keys
-    i18n: i18n as unknown as DemoSession['i18n'] & {
-      t: (id: StringId) => string;
-    },
+    i18n,
     dispose: () => {
       appRoot.dispose();
     },
@@ -76,17 +72,15 @@ export function mountLayersDemo(container: HTMLElement): DemoSession {
 }
 
 export {
-  LayersSettingsRepository,
+  createLayersPalettes,
+  DEFAULT_LAYERS_STATE,
+  type ILayersSettingsRepository,
   LAYERS_L1_TOKENS,
   LAYERS_VIEWPORT_DEFAULTS,
-  DEFAULT_LAYERS_STATE,
-  createLayersPalettes,
-  type ILayersSettingsRepository,
   type LayersPersistedState,
+  LayersSettingsRepository,
 } from './l1_infrastructure/LayersSettingsRepository';
 export { LayersSettingsRepositoryRegistrar } from './l1_infrastructure/LayersSettingsRepository.registrar';
-export { RealtimeZIndexChildOrderService } from './l2_runtime/RealtimeZIndexChildOrderService';
-export { RealtimeZIndexChildOrderServiceRegistrar } from './l2_runtime/RealtimeZIndexChildOrderService.registrar';
 export {
   AnimatedBackdropNode,
   type AnimatedBackdropNodeProps,
@@ -100,12 +94,14 @@ export {
   type LayersAppRootProps,
   type LayersAppRootState,
 } from './l2_runtime/LayersAppRootNode';
+export { RealtimeZIndexChildOrderService } from './l2_runtime/RealtimeZIndexChildOrderService';
+export { RealtimeZIndexChildOrderServiceRegistrar } from './l2_runtime/RealtimeZIndexChildOrderService.registrar';
 export { StageLayerInteractionService } from './l3_interaction/StageLayerInteractionService';
 export { StageLayerInteractionServiceRegistrar } from './l3_interaction/StageLayerInteractionService.registrar';
 export {
-  BackdropUniverseService,
   type AnimatedBackdropEntity,
   type BackdropPatternKind,
+  BackdropUniverseService,
   type DepthSortStrategyMode,
 } from './l4_domain/BackdropUniverseService';
 export { BackdropUniverseServiceRegistrar } from './l4_domain/BackdropUniverseService.registrar';

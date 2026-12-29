@@ -1,21 +1,21 @@
 import {
   CanvasNode,
-  ControlEvent,
-  IVirtualSurface,
-  PaletteColorToken,
-  StorageStore,
-  UIKit,
-  VirtualRect,
+  type ControlEvent,
+  type IVirtualSurface,
+  type PaletteColorToken,
+  type StorageStore,
+  type UIKit,
+  type VirtualRect,
 } from '../../../../engine';
-import { SnakePersistedState } from '../l1_infrastructure/SnakeSettingsRepository';
+import type { SnakePersistedState } from '../l1_infrastructure/SnakeSettingsRepository';
 import {
-  Direction,
-  GameStats,
-  GameStatus,
-  ISnakeSimulationService,
-  Point,
+  type Direction,
+  type GameStats,
+  type GameStatus,
+  type ISnakeSimulationService,
+  type Point,
   SNAKE_L4_TOKENS,
-  SnakeDomainGridState,
+  type SnakeDomainGridState,
   SnakeSimulationService,
 } from '../l4_domain/SnakeSimulationService';
 
@@ -52,7 +52,7 @@ export class SnakeBoardNode
       return this.props.simulationService;
     }
     const kernel = this.getRoot()?.getKernel();
-    if (kernel && kernel.l4.hasProvider(SNAKE_L4_TOKENS.SimulationService)) {
+    if (kernel?.l4.hasProvider(SNAKE_L4_TOKENS.SimulationService)) {
       return kernel.l4.resolve(SNAKE_L4_TOKENS.SimulationService);
     }
     return this.fallbackSimulation;

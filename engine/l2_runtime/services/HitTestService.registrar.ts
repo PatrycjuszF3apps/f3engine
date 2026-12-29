@@ -1,6 +1,6 @@
 import { L2RuntimeServiceRegistrar } from '../../di/ServiceRegistrar';
-import { IChildOrderService } from './ChildOrderService';
-import { DefaultHitTestService, IHitTestService } from './HitTestService';
+import type { IChildOrderService } from './ChildOrderService';
+import { DefaultHitTestService, type IHitTestService } from './HitTestService';
 import { L2_TOKENS } from './L2Tokens';
 
 /**

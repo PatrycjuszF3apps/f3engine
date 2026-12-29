@@ -1,8 +1,11 @@
-import { L1InfrastructureServiceRegistrar, StorageStore } from '../../../../engine';
 import {
-  ISnakeSettingsRepository,
+  L1InfrastructureServiceRegistrar,
+  type StorageStore,
+} from '../../../../engine';
+import {
+  type ISnakeSettingsRepository,
   SNAKE_L1_TOKENS,
-  SnakePersistedState,
+  type SnakePersistedState,
   SnakeSettingsRepository,
 } from './SnakeSettingsRepository';
 

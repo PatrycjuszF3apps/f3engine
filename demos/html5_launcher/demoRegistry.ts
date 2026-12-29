@@ -1,10 +1,7 @@
-import { type AppManifest } from '../../engine';
+import type { AppManifest } from '../../engine';
+import type { DemoSession } from '../games/demoSession';
 import { LAYERS_MANIFEST, mountLayersDemo } from '../games/layers';
-import {
-  SNAKE_MANIFEST,
-  mountSnakeDemo,
-  type DemoSession,
-} from '../games/snake';
+import { mountSnakeDemo, SNAKE_MANIFEST } from '../games/snake';
 
 export interface DemoDefinition {
   id: string;

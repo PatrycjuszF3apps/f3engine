@@ -1,13 +1,13 @@
 import './style.css';
 import { DebugToolbar } from '../../degub_bar';
+import type { DemoSession } from '../games/demoSession';
 import { DEMO_CATALOG, type DemoDefinition } from './demoRegistry';
-import { type DemoSession, type StringId, type SupportedLocale } from '../games/snake';
 
 const appEl = document.querySelector<HTMLElement>('#app')!;
 const debugToolbarEl = document.querySelector<HTMLElement>('#debug-toolbar')!;
 
 let activeSession: DemoSession | null = null;
-let debugToolbar: DebugToolbar<SupportedLocale, StringId> | null = null;
+let debugToolbar: DebugToolbar<string, string> | null = null;
 
 function getDemoById(id: string): DemoDefinition {
   return DEMO_CATALOG.find((d) => d.id === id) ?? DEMO_CATALOG[0];
@@ -32,7 +32,7 @@ function launchDemo(demoId: string): void {
   }));
 
   if (!debugToolbar) {
-    debugToolbar = new DebugToolbar<SupportedLocale, StringId>({
+    debugToolbar = new DebugToolbar<string, string>({
       container: debugToolbarEl,
       hooks: activeSession.hooks,
       i18n: activeSession.i18n,

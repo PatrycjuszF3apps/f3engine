@@ -1,10 +1,10 @@
 import {
   ColorPalette,
-  StorageStore,
-  VideoFilterPalette,
-  VideoFilterType,
-  ViewportAspectRatio,
   createServiceToken,
+  StorageStore,
+  type VideoFilterPalette,
+  type VideoFilterType,
+  type ViewportAspectRatio,
 } from '../../../../engine';
 import type { SupportedLocale } from '../l3_interaction/LayersI18nService';
 import type { DepthSortStrategyMode } from '../l4_domain/BackdropUniverseService';

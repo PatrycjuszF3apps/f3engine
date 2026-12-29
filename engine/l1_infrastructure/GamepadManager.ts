@@ -4,7 +4,10 @@ export type GamepadAction = 'CONFIRM' | 'BACK' | 'START' | 'RESTART';
 export interface GamepadCallbacks {
   onDirection?: (direction: GamepadDirection) => void;
   onAction?: (action: GamepadAction) => void;
-  onAnyInput?: (input: { direction?: GamepadDirection; action?: GamepadAction }) => void;
+  onAnyInput?: (input: {
+    direction?: GamepadDirection;
+    action?: GamepadAction;
+  }) => void;
   onConnectionChange?: (connected: boolean, controllerName?: string) => void;
 }
 
@@ -96,9 +99,13 @@ export class GamepadManager {
   /**
    * Triggers controller vibration if supported by the device and browser.
    */
-  public vibrate(durationMs = 80, weakMagnitude = 0.3, strongMagnitude = 0.15): void {
+  public vibrate(
+    durationMs = 80,
+    weakMagnitude = 0.3,
+    strongMagnitude = 0.15
+  ): void {
     const pad = this.getActiveGamepads()[0];
-    if (!pad || !pad.vibrationActuator) return;
+    if (!pad?.vibrationActuator) return;
 
     try {
       void pad.vibrationActuator.playEffect('dual-rumble', {
@@ -117,7 +124,7 @@ export class GamepadManager {
     const raw = navigator.getGamepads();
     const list: Gamepad[] = [];
     for (const pad of raw) {
-      if (pad && pad.connected) {
+      if (pad?.connected) {
         list.push(pad);
       }
     }
@@ -188,7 +195,7 @@ export class GamepadManager {
   }
 
   private isJustPressed(currentButtons: boolean[], index: number): boolean {
-    return Boolean(currentButtons[index]) && !Boolean(this.prevButtons[index]);
+    return Boolean(currentButtons[index]) && !this.prevButtons[index];
   }
 
   private extractDirection(pad: Gamepad): GamepadDirection | null {

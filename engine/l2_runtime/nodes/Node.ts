@@ -1,10 +1,10 @@
-import { ControlEvent } from '../input/ControlEvents';
-import type { InputRouter } from '../input/InputRouter';
-import type { VirtualUIDecorator } from '../../l3_interaction/VirtualUIDecorator';
 import type { VirtualViewport } from '../../l1_infrastructure/VirtualViewport';
+import type { VirtualUIDecorator } from '../../l3_interaction/VirtualUIDecorator';
+import type { ControlEvent } from '../input/ControlEvents';
+import type { InputRouter } from '../input/InputRouter';
 import type { AppRootNode } from './AppRootNode';
 import type { NodeTreeProcessor } from './NodeTreeProcessor';
-import { HookPhase, NodeHookFn, NodeResetOptions } from './NodeTypes';
+import { HookPhase, type NodeHookFn, type NodeResetOptions } from './NodeTypes';
 
 /**
  * Fundamental scene/application graph node in f3engine.
@@ -17,15 +17,11 @@ import { HookPhase, NodeHookFn, NodeResetOptions } from './NodeTypes';
  *   (`hide`, `show`, `enable`, `disable`, `freeze`, `unfreeze`, `resetState`, `unload`, `destroy`).
  */
 export class Node<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TProps extends object = Record<string, any>,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TState extends object = Record<string, any>,
 > {
   public readonly id: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public parent: Node<any, any> | null = null;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public children: Node<any, any>[] = [];
   public treeProcessor: NodeTreeProcessor | null = null;
 
@@ -40,13 +36,13 @@ export class Node<
   private _destroyed = false;
   private _tickAccumulatorMs = 0;
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  private readonly hooks: Record<HookPhase, Array<NodeHookFn<Node<any, any>>>> = {
-    [HookPhase.BEFORE_UPDATE]: [],
-    [HookPhase.AFTER_UPDATE]: [],
-    [HookPhase.BEFORE_RENDER]: [],
-    [HookPhase.AFTER_RENDER]: [],
-  };
+  private readonly hooks: Record<HookPhase, Array<NodeHookFn<Node<any, any>>>> =
+    {
+      [HookPhase.BEFORE_UPDATE]: [],
+      [HookPhase.AFTER_UPDATE]: [],
+      [HookPhase.BEFORE_RENDER]: [],
+      [HookPhase.AFTER_RENDER]: [],
+    };
 
   constructor(id: string, props?: TProps) {
     this.id = id;
@@ -83,12 +79,13 @@ export class Node<
   }
 
   public setState(
-    updater: Partial<TState> | ((prevState: Readonly<TState>) => Partial<TState>),
+    updater:
+      | Partial<TState>
+      | ((prevState: Readonly<TState>) => Partial<TState>),
     requestRender = true
   ): this {
     const prevState = { ...this.state };
-    const patch =
-      typeof updater === 'function' ? updater(prevState) : updater;
+    const patch = typeof updater === 'function' ? updater(prevState) : updater;
     this.state = { ...this.state, ...patch };
     this.onStateChanged(prevState);
     if (requestRender) {
@@ -121,7 +118,6 @@ export class Node<
 
   // --- Hierarchy Management ---
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public addChild<TChild extends Node<any, any>>(child: TChild): TChild {
     if (child.parent && child.parent !== this) {
       child.parent.removeChild(child);
@@ -138,7 +134,6 @@ export class Node<
     return child;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public addChildren(...nodes: Array<Node<any, any>>): this {
     for (const node of nodes) {
       this.addChild(node);
@@ -146,7 +141,6 @@ export class Node<
     return this;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public removeChild(childOrId: Node<any, any> | string): boolean {
     const idx = this.children.findIndex((c) =>
       typeof childOrId === 'string' ? c.id === childOrId : c === childOrId
@@ -174,7 +168,6 @@ export class Node<
     return this;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public findChild<T extends Node<any, any> = Node<any, any>>(
     id: string,
     recursive = true
@@ -192,13 +185,10 @@ export class Node<
     return null;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public getRoot(): AppRootNode<any, any> | null {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let current: Node<any, any> | null = this;
     while (current) {
       if (current.isAppRootNode()) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         return current as unknown as AppRootNode<any, any>;
       }
       current = current.parent;
@@ -232,7 +222,6 @@ export class Node<
    * Returns true if this node and all of its ancestors are visible and not destroyed.
    */
   public isEffectivelyVisible(): boolean {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let curr: Node<any, any> | null = this;
     while (curr) {
       if (curr._destroyed || !curr.visible) return false;
@@ -245,7 +234,6 @@ export class Node<
    * Returns true if this node and all of its ancestors are enabled and not destroyed.
    */
   public isEffectivelyEnabled(): boolean {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let curr: Node<any, any> | null = this;
     while (curr) {
       if (curr._destroyed || !curr.enabled) return false;
@@ -258,7 +246,6 @@ export class Node<
    * Returns true if this node or any of its ancestors is paused/frozen.
    */
   public isEffectivelyPaused(): boolean {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let curr: Node<any, any> | null = this;
     while (curr) {
       if (curr.paused) return true;
@@ -377,7 +364,6 @@ export class Node<
 
   public addHook(phase: HookPhase, hook: NodeHookFn<this>): () => void {
     const list = this.hooks[phase];
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const rawHook = hook as unknown as NodeHookFn<Node<any, any>>;
     list.push(rawHook);
     return () => {

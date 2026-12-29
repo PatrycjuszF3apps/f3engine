@@ -1,4 +1,4 @@
-import {
+import type {
   AnyLayerServiceToken,
   EngineLayer,
   LayerPhaseMap,
@@ -58,7 +58,8 @@ export abstract class LayerServiceRegistrar<
  */
 export abstract class L1InfrastructureServiceRegistrar<
   TContract,
-  TDeps extends readonly AnyLayerServiceToken<'L1_INFRASTRUCTURE'>[] = readonly [],
+  TDeps extends
+    readonly AnyLayerServiceToken<'L1_INFRASTRUCTURE'>[] = readonly [],
 > extends LayerServiceRegistrar<'L1_INFRASTRUCTURE', TContract, TDeps> {
   public readonly layer = 'L1_INFRASTRUCTURE' as const;
 }

@@ -1,5 +1,5 @@
-import { ColorPalette, PaletteDefinition } from './Palette';
-import { VirtualViewport } from './VirtualViewport';
+import { ColorPalette, type PaletteDefinition } from './Palette';
+import type { VirtualViewport } from './VirtualViewport';
 
 export type VideoFilterType = 'none' | 'crt' | 'nokia';
 

@@ -1,4 +1,4 @@
-import { ControlDirection, createServiceToken } from '../../../../engine';
+import { type ControlDirection, createServiceToken } from '../../../../engine';
 import type { StringId } from '../l3_interaction/SnakeI18nService';
 
 export type Direction = ControlDirection;
@@ -110,7 +110,12 @@ export class SnakeSimulationService implements ISnakeSimulationService {
     const foods: Point[] = [];
 
     for (let i = 0; i < targetFoodCount; i++) {
-      const nextFood = this.findAvailableCell(gridSize, snake, obstacles, foods);
+      const nextFood = this.findAvailableCell(
+        gridSize,
+        snake,
+        obstacles,
+        foods
+      );
       if (nextFood) {
         foods.push(nextFood);
       }
@@ -170,8 +175,7 @@ export class SnakeSimulationService implements ISnakeSimulationService {
     pointsPerFood: number
   ): SnakeTickResult {
     const queue = [...state.directionQueue];
-    const nextDirection =
-      queue.length > 0 ? queue.shift()! : state.direction;
+    const nextDirection = queue.length > 0 ? queue.shift()! : state.direction;
 
     const head = { ...state.snake[0] };
     switch (nextDirection) {

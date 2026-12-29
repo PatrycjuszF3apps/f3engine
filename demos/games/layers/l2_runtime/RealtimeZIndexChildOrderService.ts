@@ -1,4 +1,4 @@
-import {
+import type {
   IChildOrderService,
   INodeMetadataService,
   Node,
@@ -8,9 +8,7 @@ interface CachedParentOrder {
   readonly frameId: number;
   readonly metadataRevision: number;
   readonly childCount: number;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly renderOrder: readonly Node<any, any>[];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly interactionOrder: readonly Node<any, any>[];
 }
 
@@ -23,7 +21,6 @@ interface CachedParentOrder {
  */
 export class RealtimeZIndexChildOrderService implements IChildOrderService {
   private currentFrameId = 0;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private readonly cache = new WeakMap<Node<any, any>, CachedParentOrder>();
 
   constructor(private readonly nodeMetadata: INodeMetadataService) {}
@@ -32,7 +29,6 @@ export class RealtimeZIndexChildOrderService implements IChildOrderService {
     this.currentFrameId = frameId;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public resolveRenderOrder(parent: Node<any, any>): readonly Node<any, any>[] {
     if (parent.children.length <= 1) {
       return parent.children;
@@ -40,15 +36,15 @@ export class RealtimeZIndexChildOrderService implements IChildOrderService {
     return this.getOrComputeOrder(parent).renderOrder;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  public resolveInteractionOrder(parent: Node<any, any>): readonly Node<any, any>[] {
+  public resolveInteractionOrder(
+    parent: Node<any, any>
+  ): readonly Node<any, any>[] {
     if (parent.children.length <= 1) {
       return parent.children;
     }
     return this.getOrComputeOrder(parent).interactionOrder;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private getOrComputeOrder(parent: Node<any, any>): CachedParentOrder {
     const rev = this.nodeMetadata.getRevision();
     const len = parent.children.length;

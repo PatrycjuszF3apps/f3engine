@@ -1,18 +1,18 @@
-import { ControlEvent, PointerControlEvent } from '../input/ControlEvents';
-import { IVirtualSurface } from '../../l1_infrastructure/VirtualSurface';
+import type { IVirtualSurface } from '../../l1_infrastructure/VirtualSurface';
+import type { ControlEvent, PointerControlEvent } from '../input/ControlEvents';
 import {
   DefaultInsertionChildOrderService,
-  IChildOrderService,
+  type IChildOrderService,
 } from '../services/ChildOrderService';
 import {
   DefaultHitTestService,
-  IHitTestService,
+  type IHitTestService,
 } from '../services/HitTestService';
 import { CanvasNode } from './CanvasNode';
 import { ContainerNode } from './ContainerNode';
 import { ControlNode } from './ControlNode';
-import { Node } from './Node';
-import { HookPhase, NodeHookFn } from './NodeTypes';
+import type { Node } from './Node';
+import { HookPhase, type NodeHookFn } from './NodeTypes';
 
 export interface NodeTreeProcessorServices {
   childOrderService?: IChildOrderService;
@@ -29,7 +29,6 @@ export interface NodeTreeProcessorServices {
  *    (front-to-back Z-order via `IChildOrderService` and `IHitTestService`), enforcing `modal` barriers.
  */
 export class NodeTreeProcessor {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public root: Node<any, any> | null = null;
 
   private childOrderService: IChildOrderService;
@@ -37,7 +36,6 @@ export class NodeTreeProcessor {
 
   private readonly phaseHooks: Record<
     HookPhase,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     Array<NodeHookFn<Node<any, any>>>
   > = {
     [HookPhase.BEFORE_UPDATE]: [],
@@ -46,7 +44,6 @@ export class NodeTreeProcessor {
     [HookPhase.AFTER_RENDER]: [],
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private hoveredControl: ControlNode<any, any> | null = null;
 
   constructor(services: NodeTreeProcessorServices = {}) {
@@ -75,7 +72,6 @@ export class NodeTreeProcessor {
 
   public addHook(
     phase: HookPhase,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     hook: NodeHookFn<Node<any, any>>
   ): () => void {
     const list = this.phaseHooks[phase];
@@ -114,13 +110,11 @@ export class NodeTreeProcessor {
     return event.consumed;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public getHoveredControl(): ControlNode<any, any> | null {
     return this.hoveredControl;
   }
 
   private processUpdateNode(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     node: Node<any, any>,
     canParentUpdate: boolean,
     dt: number
@@ -161,7 +155,6 @@ export class NodeTreeProcessor {
   }
 
   private processRenderNode(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     node: Node<any, any>,
     canParentRender: boolean,
     surface: IVirtualSurface
@@ -232,7 +225,6 @@ export class NodeTreeProcessor {
     return false;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private updateHoveredControl(next: ControlNode<any, any> | null): void {
     if (
       this.hoveredControl &&
@@ -266,7 +258,6 @@ export class NodeTreeProcessor {
   }
 
   private dispatchKeyOrActionNode(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     node: Node<any, any>,
     event: ControlEvent
   ): { consumed: boolean; blockedByModal: boolean } {
@@ -301,11 +292,7 @@ export class NodeTreeProcessor {
     return { consumed: false, blockedByModal: false };
   }
 
-  private broadcastEvent(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    node: Node<any, any>,
-    event: ControlEvent
-  ): void {
+  private broadcastEvent(node: Node<any, any>, event: ControlEvent): void {
     if (node.destroyed) return;
     node.handleControlEvent(event);
     for (const child of node.children) {
@@ -316,7 +303,6 @@ export class NodeTreeProcessor {
   }
 
   private executeTreeHooks(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     node: Node<any, any>,
     phase: HookPhase,
     dt: number

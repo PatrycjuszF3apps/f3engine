@@ -1,15 +1,13 @@
-import { VirtualRect } from '../../l1_infrastructure/VirtualSurface';
+import type { VirtualRect } from '../../l1_infrastructure/VirtualSurface';
 import { CanvasNode } from './CanvasNode';
-import { Node } from './Node';
+import type { Node } from './Node';
 
 /**
  * Container node capable of grouping child nodes/controls, computing child layouts,
  * and performing batch state transitions across its child hierarchy.
  */
 export class ContainerNode<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TProps extends object = Record<string, any>,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TState extends object = Record<string, any>,
 > extends CanvasNode<TProps, TState> {
   /**
@@ -77,7 +75,6 @@ export class ContainerNode<
   /**
    * Adds multiple child controls/nodes to this container.
    */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public addControls(...controls: Array<Node<any, any>>): this {
     return this.addChildren(...controls);
   }

@@ -1,4 +1,4 @@
-import {
+import type {
   EngineDebugHooks,
   I18nManager,
   RendererBackendType,
@@ -98,7 +98,7 @@ export class DebugToolbar<
     this.i18n = config.i18n;
     this.labelKeys = config.labelKeys;
     this.demos = config.demos ?? [];
-    this.activeDemoId = config.activeDemoId ?? (this.demos[0]?.id ?? '');
+    this.activeDemoId = config.activeDemoId ?? this.demos[0]?.id ?? '';
     this.onSelectDemo = config.onSelectDemo;
     this.onResetDemo = config.onResetDemo;
 
@@ -469,7 +469,10 @@ export class DebugToolbar<
       state.uiScaleOverride === null ? 'auto' : String(state.uiScaleOverride);
     this.rendererSelect.value = state.backendType;
     this.cursorInspectCheckbox.checked = state.cursorInspectorEnabled;
-    this.cursorCoordsEl.classList.toggle('active', state.cursorInspectorEnabled);
+    this.cursorCoordsEl.classList.toggle(
+      'active',
+      state.cursorInspectorEnabled
+    );
     this.cursorCoordsEl.textContent = state.cursorPosition
       ? this.t('cursorCoords', {
           x: state.cursorPosition.vx,

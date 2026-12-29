@@ -15,20 +15,16 @@ export interface NodeRuntimeMetadata {
  * on `Node` instances externally without polluting the base `Node` class.
  */
 export interface INodeMetadataService {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ensureMetadata(node: Node<any, any>): NodeRuntimeMetadata;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   getMetadata(node: Node<any, any>): Readonly<NodeRuntimeMetadata>;
   getMetadataById(nodeId: string): Readonly<NodeRuntimeMetadata> | undefined;
   setNodeOrder(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     nodeOrId: Node<any, any> | string,
     patch: Partial<
       Pick<NodeRuntimeMetadata, 'layerGroup' | 'groupOrder' | 'zIndex'>
     >
   ): void;
   setCustomAttribute(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     nodeOrId: Node<any, any> | string,
     key: string,
     value: number | string | boolean
@@ -42,15 +38,16 @@ export interface INodeMetadataService {
  * alongside an ID index for applying DTO directives received from L3 via `IL2FromL3BoundaryPort`.
  */
 export class DefaultNodeMetadataService implements INodeMetadataService {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  private readonly weakStore = new WeakMap<Node<any, any>, NodeRuntimeMetadata>();
+  private readonly weakStore = new WeakMap<
+    Node<any, any>,
+    NodeRuntimeMetadata
+  >();
   private readonly idStore = new Map<string, NodeRuntimeMetadata>();
   private sequenceCounter = 0;
   private revision = 1;
 
   constructor(private readonly boundaryPort: IL2FromL3BoundaryPort) {}
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public ensureMetadata(node: Node<any, any>): NodeRuntimeMetadata {
     let meta = this.weakStore.get(node);
     if (!meta) {
@@ -74,7 +71,6 @@ export class DefaultNodeMetadataService implements INodeMetadataService {
     return meta;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public getMetadata(node: Node<any, any>): Readonly<NodeRuntimeMetadata> {
     return this.ensureMetadata(node);
   }
@@ -86,7 +82,6 @@ export class DefaultNodeMetadataService implements INodeMetadataService {
   }
 
   public setNodeOrder(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     nodeOrId: Node<any, any> | string,
     patch: Partial<
       Pick<NodeRuntimeMetadata, 'layerGroup' | 'groupOrder' | 'zIndex'>
@@ -98,11 +93,17 @@ export class DefaultNodeMetadataService implements INodeMetadataService {
         : this.ensureMetadata(nodeOrId);
 
     let changed = false;
-    if (patch.layerGroup !== undefined && meta.layerGroup !== patch.layerGroup) {
+    if (
+      patch.layerGroup !== undefined &&
+      meta.layerGroup !== patch.layerGroup
+    ) {
       meta.layerGroup = patch.layerGroup;
       changed = true;
     }
-    if (patch.groupOrder !== undefined && meta.groupOrder !== patch.groupOrder) {
+    if (
+      patch.groupOrder !== undefined &&
+      meta.groupOrder !== patch.groupOrder
+    ) {
       meta.groupOrder = patch.groupOrder;
       changed = true;
     }
@@ -116,7 +117,6 @@ export class DefaultNodeMetadataService implements INodeMetadataService {
   }
 
   public setCustomAttribute(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     nodeOrId: Node<any, any> | string,
     key: string,
     value: number | string | boolean

@@ -1,25 +1,25 @@
 import {
-  AppRootConfig,
+  type AppRootConfig,
   AppRootNode,
-  I18nManager,
+  type I18nManager,
   L2_TOKENS,
   L3_TOKENS,
   L4_TOKENS,
-  StorageStore,
+  type StorageStore,
   UIKit,
-  VideoFilterManager,
-  VideoFilterType,
+  type VideoFilterManager,
+  type VideoFilterType,
 } from '../../../../engine';
-import { LayersPersistedState } from '../l1_infrastructure/LayersSettingsRepository';
+import type { LayersPersistedState } from '../l1_infrastructure/LayersSettingsRepository';
 import { LayersSettingsRepositoryRegistrar } from '../l1_infrastructure/LayersSettingsRepository.registrar';
-import {
+import type {
   LayersStringId,
   SupportedLocale,
 } from '../l3_interaction/LayersI18nService';
 import { LayersI18nServiceRegistrar } from '../l3_interaction/LayersI18nService.registrar';
-import { StageLayerInteractionService } from '../l3_interaction/StageLayerInteractionService';
+import type { StageLayerInteractionService } from '../l3_interaction/StageLayerInteractionService';
 import { StageLayerInteractionServiceRegistrar } from '../l3_interaction/StageLayerInteractionService.registrar';
-import {
+import type {
   BackdropUniverseService,
   DepthSortStrategyMode,
 } from '../l4_domain/BackdropUniverseService';
@@ -193,8 +193,7 @@ export class LayersAppRootNode extends AppRootNode<
             id: 'settings',
             type: 'action',
             label: () => i18n.t('menu.title.settings'),
-            onSelect: () =>
-              this.titleDialog.openSubDialog(this.settingsDialog),
+            onSelect: () => this.titleDialog.openSubDialog(this.settingsDialog),
           },
         ],
       }
@@ -227,8 +226,7 @@ export class LayersAppRootNode extends AppRootNode<
             id: 'settings',
             type: 'action',
             label: () => i18n.t('menu.pause.settings'),
-            onSelect: () =>
-              this.pauseDialog.openSubDialog(this.settingsDialog),
+            onSelect: () => this.pauseDialog.openSubDialog(this.settingsDialog),
           },
           {
             id: 'title-screen',
@@ -263,7 +261,8 @@ export class LayersAppRootNode extends AppRootNode<
             {
               id: 'front-node',
               label: () => i18n.t('scoreboard.top_node'),
-              value: () => this.stageContainer.getFrontMostNodeSummary().shortName,
+              value: () =>
+                this.stageContainer.getFrontMostNodeSummary().shortName,
             },
             {
               id: 'top-z',
